@@ -43,3 +43,11 @@ function findNorth() {
 	fetch('/findnorth');				// Sends a request to the ESP's new /findnorth route
 	console.log("Find North requested");	// Log it to the console for debugging
 }
+
+function calibrateCompass(){
+	if (!confirm("Is the car stopped and facing the reference North?"))
+		return; //cancel: do nothing
+
+	fetch('/calibrate');				// Sends a request to the ESP's new /calibrate route
+	console.log("Calibrate Compass requested");	// Log it to the console for debugging
+}

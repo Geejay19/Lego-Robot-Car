@@ -57,6 +57,7 @@ void setup() {
   server.on("/backwards20", [](){ handleMove(-20); });  // handleMove(x) as soon as it's triggered.
   server.on("/compass", handleCompass);                 // When requesting URL "/compass", call the handleCompass function
   server.on("/findnorth", handleFindNorth);             // Exercise 3: when the "Find North" button is clicked, call handleFindNorth
+  server.on("/calibrate", handleCalibrate);              // when the "Calibrate" button is clicked, call handleCalibrate
 
 
   //  If someone tries to access a URL that does not exist (e.g. due to a typo), call the handleNotFound function
@@ -103,3 +104,10 @@ void handleFindNorth() {
   Serial.println("find:North");                     // Print the command to the serial monitor for Arduino Mega
   server.send(200);                                 // Send a 200 OK response to the client (browser)
 }
+
+// Handles the "Calibrate" button. Just prints the fixed command "calibrate" to the
+// Serial bus: the Mega reads the compass and stores the new offset itself.
+  void handleCalibrate(){
+    Serial.println("calibrate");    // Print the command for the Arduino Mega
+    server.send(200);              // Send a 200 OK response to the browser
+    }
