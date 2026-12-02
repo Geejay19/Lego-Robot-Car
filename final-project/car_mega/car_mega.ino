@@ -2,8 +2,8 @@
 ############################################################
 >>  UART Exercise: drive and turn, starts immediately
 >>
->>  Commands (Serial Monitor, 9600 baud, line ending = Newline):
->>    Move:<value>   value -20 ... 20 (cm), negative = backwards
+>>  Commands (Serial Monitor, 115200 baud, line ending = Newline):
+>>    Move:<value>   value -50 ... 50 (cm), negative = backwards
 >>    Turn:<value>   value can be negative or positive, a RELATIVE
 >>                   turn amount in degrees from the CURRENT heading.
 >>                   Positive = turn right, negative = turn left.
@@ -68,7 +68,7 @@ const int   MAX_CORRECTION = 50;
 const unsigned long DRIVE_CONTROL_INTERVAL = 20;
 const unsigned long STALL_TIMEOUT = 1000;
 const unsigned long DRIVE_SETTLE_MS = 300;    // wait for coasting to finish before the report
-const int   MAX_DIST_CM = 20;                 // accepted range: -20 ... +20
+const int   MAX_DIST_CM = 50;                 // accepted range: -50 ... +50
 
 // ---- Turn tuning (Turn command) ----
 const int   HEADING_TOLERANCE = 4;            // aligned if within +/- this (86-94 for 90)

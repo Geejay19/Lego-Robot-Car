@@ -79,7 +79,7 @@ void handleDist(const char* arg) {
     return;
   }
   if (v < -MAX_DIST_CM || v > MAX_DIST_CM) {
-    rejectCommand("Value must be -20..20");
+    rejectCommand("Value must be -50..50");
     return;
   }
   if (v == 0) {
@@ -207,5 +207,5 @@ void rejectCommand(const char* reason) {
 }
 
 void printPrompt() {
-  Serial.println("Enter a command:  Move:<-20..20> (drive, cm)   or   Turn:<-360..360> (relative turn, deg)");
+  Serial.println("Enter a command:  Move:<-50..50> (drive, cm)   or   Turn:<-360..360> (relative turn, deg)");
 }

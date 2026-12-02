@@ -51,12 +51,12 @@ void setup() {
 
 
   // Define custom actions/function calls for specific URLs (ie when a button press from webpage requests a particular URL)
-  server.on("/forwards5", [](){ handleMove(5); });      // When requesting URL "/forwards5", call the handleMove function with parameter 5
-  server.on("/forwards20", [](){ handleMove(20); });    // [](){ handleMove(x); } is a lambda function that contains the code
-  server.on("/backwards5", [](){ handleMove(-5); });    // to be executed when the route is visited. These lambda functions call
-  server.on("/backwards20", [](){ handleMove(-20); });  // handleMove(x) as soon as it's triggered.
+  server.on("/forwards10", [](){ handleMove(10); });      // When requesting URL "/forwards10", call the handleMove function with parameter 10
+  server.on("/forwards50", [](){ handleMove(50); });    // [](){ handleMove(x); } is a lambda function that contains the code
+  server.on("/backwards10", [](){ handleMove(-10); });    // to be executed when the route is visited. These lambda functions call
+  server.on("/backwards50", [](){ handleMove(-50); });  // handleMove(x) as soon as it's triggered.
   server.on("/compass", handleCompass);                 // When requesting URL "/compass", call the handleCompass function
-  server.on("/findnorth", handleFindNorth);             // Exercise 3: when the "Find North" button is clicked, call handleFindNorth
+  server.on("/findnorth", handleFindNorth);             // when the "Find North" button is clicked, call handleFindNorth
   server.on("/calibrate", handleCalibrate);              // when the "Calibrate" button is clicked, call handleCalibrate
 
 
@@ -80,7 +80,7 @@ void handleNotFound() {
 }
 
 
-// This function handles movement commands like "/forwards5" or "/backwards20"
+// This function handles movement commands like "/forwards10" or "/backwards50"
 void handleMove(int distance) {
   Serial.println("Move:" + String(distance));       // Print the movement distance to the serial monitor for Arduino Mega
   server.send(200);                                 // Send a 200 OK response to the client (browser)

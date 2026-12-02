@@ -15,7 +15,7 @@ void lcdLine(byte row, const char* text) {
 // Screen shown until the first command
 void showPrompt(const char* msg) {
   lcdLine(0, "Send in Serial:");
-  lcdLine(1, "Move:<-20..20>");
+  lcdLine(1, "Move:<-50..50>");
   lcdLine(2, "Turn:<-360..360>");
   lcdLine(3, msg);
 }
