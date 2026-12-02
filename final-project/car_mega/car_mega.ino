@@ -1,20 +1,31 @@
 /*
 ############################################################
->>  UART Exercise: drive and turn, starts immediately
+>>  Embedded Project 1 - final demonstration: car controller (Arduino Mega)
 >>
->>  Commands (Serial Monitor, 115200 baud, line ending = Newline):
->>    Move:<value>   value -50 ... 50 (cm), negative = backwards
->>    Turn:<value>   value can be negative or positive, a RELATIVE
->>                   turn amount in degrees from the CURRENT heading.
->>                   Positive = turn right, negative = turn left.
->>    find:<North|East|South|West>     turns the car to face North ONCE. Unlike Turn:,
->>                                     it does not keep re-correcting afterwards.
+>>  The car runs in one of two modes. The joystick button switches between them:
+>>    ESP mode       the web page sends commands through the ESP over the serial line
+>>    Joystick mode  the joystick drives the car and web commands are ignored
 >>
->>  The car starts moving as soon as a valid command is received.
->>  The car always turns the SHORTEST way to the wanted heading.
+>>  Commands in ESP mode (115200 baud, line ending = Newline, not case sensitive):
+>>    Move:<cm>      drive -50 ... 50 cm, a negative value drives backwards
+>>    Turn:<deg>     turn by a RELATIVE amount from the CURRENT heading,
+>>                   -180 ... 180, positive = right, negative = left
+>>    find:<dir>     turn once to North, East, South or West (compass 0, 90, 180, 270)
+>>    Speed:<pwm>    driving speed for Move commands, 100 ... 255
+>>    calibrate      make the direction the car faces now count as North
+>>  The car always turns the SHORTEST way. A new valid command stops the current one.
+>>  The compass is calibrated at every start: face the car to North before a reset.
 >>
->>  A new valid command can be sent at any time. It stops whatever
->>  the car is doing and starts the new command immediately.
+>>  LCD (20x4), the same layout in both modes:
+>>    row 0     the mode and the latest ESP command, or the joystick values
+>>              (a message replaces it for a few seconds, for example an error)
+>>    row 1     compass heading and direction
+>>    rows 2-3  left and right wheel: pulse count and distance in cm
+>>
+>>  Tabs: car_mega (settings, setup, loop), command, compass, display, drive,
+>>        encoders, joystick, mode, motor, turn
+>>  Lines marked "ERROR handling" belong to the error handling (stuck turn, stalled
+>>  drive, compass failure, rejected commands).
 ############################################################
 */
 
@@ -37,8 +48,8 @@
 #define CMPS14_ADDRESS     0x60      // datasheet 0xC0 >> 1
 #define BEARING_16BIT_REG  0x02      // high byte 0x02, low byte 0x03
 int headingOffsetTenths = 0;         // added to every raw reading so the reference North reads 0
-const byte CALIBRATION_ATTEMPTS = 5; // Try to read the compass when calibrating
-const unsigned long CALIBRATION_RETRY_MS = 100; //wait between this much of time between those tries
+const byte CALIBRATION_ATTEMPTS = 5;          // how many times to try to read the compass when calibrating
+const unsigned long CALIBRATION_RETRY_MS = 100;   // the wait between those tries
 bool compassCalibrated = false;      // result of the last calibration
 
 // ---- Control mode (the joystick button switches between ESP and joystick) ----
@@ -54,9 +65,9 @@ const int  JOY_CENTER   = 512;                // resting reading (0-1023)
 const int  JOY_DEADZONE = 10;                 // readings this close to the centre count as 0 (raise it if the car creeps)
 const int  JOY_MAX_DEV  = 512;                // largest possible distance from the centre
 const int  MAX_JOY_PWM  = 255;                // full motor power
-const int  MIN_JOY_PWM  = 0;                  // 0 = the speed starts from 0 outside the dead zone (60 made the car creep at rest)
-const bool JOY_INVERT_X = true;               // true: reversed after the first lab test (pushing right turned the car left)
-const bool JOY_INVERT_Y = true;               // true: reversed after the first lab test (pushing up drove the wheels backward)
+const int  MIN_JOY_PWM  = 0;                  // the speed starts from this value outside the dead zone (60 made the car creep at rest)
+const bool JOY_INVERT_X = true;               // true because of how the joystick is mounted: pushing right must turn the car right
+const bool JOY_INVERT_Y = true;               // true because of how the joystick is mounted: pushing up must drive the car forward
 int joyX = JOY_CENTER;                        // latest raw readings, shown on the LCD
 int joyY = JOY_CENTER;
 

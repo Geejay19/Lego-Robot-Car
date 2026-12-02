@@ -36,7 +36,7 @@ function move(dir, dis) {
 }
 
 
-// Exercise 3: Find North button. Fetching "/findnorth" tells the ESP to print
+// Find North button. Fetching "/findnorth" tells the ESP to print
 // "find:North" on its Serial line, which the Arduino Mega picks up and uses
 // to turn the car to face North once.
 function findNorth() {

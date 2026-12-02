@@ -57,7 +57,7 @@ void setup() {
   server.on("/backwards50", [](){ handleMove(-50); });  // handleMove(x) as soon as it's triggered.
   server.on("/compass", handleCompass);                 // When requesting URL "/compass", call the handleCompass function
   server.on("/speed", handleSpeed);                     // the speed box: "/speed?value=150" sends Speed:150 to the Mega
-  server.on("/findnorth", [](){ handleFind("North" ); });   // the four "Find" buttons all use handleFind                                             // the four "Find" buttons all use handleFind
+  server.on("/findnorth", [](){ handleFind("North"); });   // the four "Find" buttons all use handleFind
   server.on("/findeast", [](){ handleFind("East"); });
   server.on("/findsouth", [](){ handleFind("South"); });
   server.on("/findwest", [](){ handleFind("West"); });  
@@ -103,10 +103,10 @@ void handleCompass() {
 
 // Handles the four "Find" buttons. Prints the command, such as "find:East", to the
 // Serial bus: the Mega knows the compass heading and does the turning.
-void handleFind( const char* direction ) {
-  Serial.println("find:" + String(direction));  // Print the command for the Arduino Mega
-  server.send(200);  // Send a 200 OK response to the browser
-  }
+void handleFind(const char* direction) {
+  Serial.println("find:" + String(direction));      // Print the command for the Arduino Mega
+  server.send(200);                                 // Send a 200 OK response to the browser
+}
 
 
 // Handles the speed box (like "/speed?value=150"). The ESP only passes the value on as

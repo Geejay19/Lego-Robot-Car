@@ -63,7 +63,7 @@ bool checkTurnStuck(float current) {
   return false;                                                         // ERROR handling
 }
 
-// priints the turn plan
+// Starts a new turn: resets the error handling and prints the plan on Serial
 void startTurn() {
   lastControlTime = millis();
   stuckAttempts = 0;                            // ERROR handling: a new turn starts with a clean slate
@@ -88,8 +88,9 @@ void startTurn() {
   }
 }
 
-// One non-blocking step of the heading controller
-// Control the actual turn comparing the current heading with the target
+// One non-blocking step of the heading controller. Called on every pass of loop() while
+// a turn is active; it compares the current heading with the target and spins the car.
+// The turn goes through the stages TURNING -> SETTLING -> (NUDGING) -> ALIGNED.
 void find_heading(int given_degree) {
   unsigned long now = millis();
   if (now - lastControlTime < TURN_CONTROL_INTERVAL) return;

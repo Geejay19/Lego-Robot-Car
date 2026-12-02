@@ -1,6 +1,8 @@
 // ============================================================
-// Serial command handling
+// Serial command handling (the commands arrive from the ESP, or from the Serial Monitor)
 // ============================================================
+
+// Called on every pass of loop(): handles a command as soon as a whole line has arrived
 void checkSerialCommand() {
   if (readCommandLine()) {
     handleCommand();
@@ -52,54 +54,54 @@ bool parseNumber(const char* s, long &value) {
   char* end;
   long v = strtol(s, &end, 10);
   while (*end == ' ') end++;
-  if (end == s || *end != '\0') return false;
+  if (end == s || *end != '\0') return false;     // ERROR handling: not a number
   value = v;
   return true;
 }
 
+// Decides which command a received line is and hands it to the right function
 void handleCommand() {
-  if (controlMode == MODE_JOYSTICK) {         // in joystick mode the web page cannot move the car
+  if (controlMode == MODE_JOYSTICK) {             // in joystick mode the web page cannot move the car
     Serial.print("Ignored in joystick mode: ");
     Serial.println(cmdBuf);
     return;
   }
 
   if (hasPrefix(cmdBuf, "move:")) {
-    handleDist(cmdBuf + 5);                   // "Move:" is 5 characters
+    handleDist(cmdBuf + 5);                       // "Move:" is 5 characters
   } else if (hasPrefix(cmdBuf, "turn:")) {
-    handleTurnRelative(cmdBuf + 5);           // "Turn:" is 5 characters
+    handleTurnRelative(cmdBuf + 5);               // "Turn:" is 5 characters
   } else if (hasPrefix(cmdBuf, "find:north")) {
-    handleFind( "North", 0 );                        // exact command, no argument to parse
-  } else if ( hasPrefix(cmdBuf, "find:east")){
-    handleFind( "East" , 90 );
-  } else if ( hasPrefix(cmdBuf, "find:south")){
-    handleFind( "South" , 180 );
-  } else if ( hasPrefix(cmdBuf, "find:west")){
-    handleFind( "West" , 270 );
-  } else if ( hasPrefix(cmdBuf, "speed:")) {
-    handleSpeed( cmdBuf + 6 );  // "Speed:" is 6 characters
-  } else if ( hasPrefix( cmdBuf, "calibrate")){
+    handleFind("North", 0);                       // the find commands have no argument to parse
+  } else if (hasPrefix(cmdBuf, "find:east")) {
+    handleFind("East", 90);
+  } else if (hasPrefix(cmdBuf, "find:south")) {
+    handleFind("South", 180);
+  } else if (hasPrefix(cmdBuf, "find:west")) {
+    handleFind("West", 270);
+  } else if (hasPrefix(cmdBuf, "speed:")) {
+    handleSpeed(cmdBuf + 6);                      // "Speed:" is 6 characters
+  } else if (hasPrefix(cmdBuf, "calibrate")) {
     handleCalibrate();
-  } 
-  else {
-    rejectCommand("Unknown command");
+  } else {
+    rejectCommand("Unknown command");             // ERROR handling
   }
 }
 
-// ---- Move:<value> ----
+// ---- Move:<value> ---- drive that many cm, negative = backwards
 void handleDist(const char* arg) {
   long v;
-  if (!parseNumber(arg, v)) {
-    rejectCommand("Not a valid number");
-    return;
+  if (!parseNumber(arg, v)) {                     // ERROR handling
+    rejectCommand("Not a valid number");          // ERROR handling
+    return;                                       // ERROR handling
   }
-  if (v < -MAX_DIST_CM || v > MAX_DIST_CM) {
-    rejectCommand("Use -50..50 cm");
-    return;
+  if (v < -MAX_DIST_CM || v > MAX_DIST_CM) {      // ERROR handling: out of range
+    rejectCommand("Use -50..50 cm");              // ERROR handling
+    return;                                       // ERROR handling
   }
-  if (v == 0) {
-    rejectCommand("0 cm: nothing to do");
-    return;
+  if (v == 0) {                                   // ERROR handling
+    rejectCommand("0 cm: nothing to do");         // ERROR handling
+    return;                                       // ERROR handling
   }
 
   distValue = (int)v;
@@ -123,7 +125,7 @@ void handleDist(const char* arg) {
   acceptCommand();
 }
 
-// ---- Turn:<value> ----  value is RELATIVE to the current heading.
+// ---- Turn:<value> ---- value is RELATIVE to the current heading.
 // Positive = turn right that many degrees, negative = turn left.
 // Reads the compass fresh at the moment the command arrives, so sending
 // the same relative value repeatedly (e.g. "Turn:-90" five times) always
@@ -131,19 +133,19 @@ void handleDist(const char* arg) {
 // never builds on a stale/remembered target.
 void handleTurnRelative(const char* arg) {
   long v;
-  if (!parseNumber(arg, v)) {
-    rejectCommand("Not a valid number");
-    return;
+  if (!parseNumber(arg, v)) {                     // ERROR handling
+    rejectCommand("Not a valid number");          // ERROR handling
+    return;                                       // ERROR handling
   }
-  if (v < -MAX_RELATIVE_TURN || v > MAX_RELATIVE_TURN) {
-    rejectCommand("Use -180..180 deg");
-    return;
+  if (v < -MAX_RELATIVE_TURN || v > MAX_RELATIVE_TURN) {   // ERROR handling: out of range
+    rejectCommand("Use -180..180 deg");           // ERROR handling
+    return;                                       // ERROR handling
   }
 
   int tenth = readHeadingTenths();
-  if (tenth < 0) {
-    rejectCommand("Compass not ready");
-    return;
+  if (tenth < 0) {                                // ERROR handling: no compass, so the turn cannot be planned
+    rejectCommand("Compass not ready");           // ERROR handling
+    return;                                       // ERROR handling
   }
   float current = tenth / 10.0;
 
@@ -163,14 +165,13 @@ void handleTurnRelative(const char* arg) {
   acceptCommand();
 }
 
-
-
-// ---- find:<direction> ---- one-shot turn to a compass heading.
-// name is shown on the LCD; heading is the target (0 N, 90 E, 180 S, 270 W).
-void handleFind( const char* name, int heading){
+// ---- find:<direction> ---- one-shot turn to a compass heading (0 N, 90 E, 180 S, 270 W).
+// Unlike Turn:, the car does not keep correcting its heading afterwards.
+// 'name' is shown on the LCD when the turn is finished.
+void handleFind(const char* name, int heading) {
   targetHeading = heading;
   cmdType = CMD_FIND_HEADING;
-  snprintf(findStatus, sizeof(findStatus), "Facing %s", name);   // text for the LCD
+  snprintf(findStatus, sizeof(findStatus), "Facing %s", name);
 
   Serial.print("Command: ");
   Serial.println(cmdBuf);
@@ -181,65 +182,60 @@ void handleFind( const char* name, int heading){
   Serial.println(" deg)");
 
   acceptCommand();
-  }
-
-
+}
 
 // ---- calibrate ---- face the reference North first.
 // Stops everything and stores a new compass offset.
-void handleCalibrate(){
-  stopMotors();                             // motor current can disturb the compass
-  runState = WAIT_COMMAND;                  // cancel any drive or turn in progress
-  compassCalibrated = calibrateCompass();  // read the compass and set the offset
-  showCalibrationMessage();                 // show the new offset on the LCD for a few seconds
-  printPrompt();                            // tell the user the car is ready
-  }
-
-
+void handleCalibrate() {
+  stopMotors();                                   // motor current can disturb the compass
+  runState = WAIT_COMMAND;                        // cancel any drive or turn in progress
+  compassCalibrated = calibrateCompass();         // read the compass and set the offset
+  showCalibrationMessage();                       // show the new offset on the LCD for a few seconds
+  printPrompt();                                  // tell the user the car is ready
+}
 
 // ---- Speed:<value> ---- sets the driving speed (PWM) used by Move commands.
 // The value must be a whole number between MIN_SPEED_PWM and MAX_SPEED_PWM.
 void handleSpeed(const char* arg) {
   long v;
-  if (!parseNumber(arg, v)) {
-    rejectCommand("Not a valid number");
-    return;
+  if (!parseNumber(arg, v)) {                     // ERROR handling
+    rejectCommand("Not a valid number");          // ERROR handling
+    return;                                       // ERROR handling
   }
-  if (v < MIN_SPEED_PWM || v > MAX_SPEED_PWM) {
-    rejectCommand("Speed 100..255 only");     // keep in step with the two limits
-    return;
+  if (v < MIN_SPEED_PWM || v > MAX_SPEED_PWM) {   // ERROR handling: out of range
+    rejectCommand("Speed 100..255 only");         // ERROR handling: keep the text in step with the two limits
+    return;                                       // ERROR handling
   }
 
-  drivePwm = (int)v;                          // takes effect on the next drive
+  drivePwm = (int)v;                              // takes effect on the next drive
   Serial.print("Speed set to ");
   Serial.println(drivePwm);
 }
 
-
-
-
-// Common to both commands: remember it and start immediately
+// Common to Move, Turn and find: remember the command (the LCD shows it) and start at once
 void acceptCommand() {
   strncpy(activeCmd, cmdBuf, CMD_BUF_SIZE);
-  activeCmd[CMD_BUF_SIZE - 1] = '\0';         // shown on LCD row 0 as the latest ESP command
+  activeCmd[CMD_BUF_SIZE - 1] = '\0';
 
-  stopMotors();                               // cancel anything in progress
+  stopMotors();                                   // cancel anything in progress
   runState = EXECUTING;
-  lastLcdTime = 0;                            // show the new command on the LCD at once
+  lastLcdTime = 0;                                // show the new command on the LCD at once
 
   if (cmdType == CMD_DIST) startDrive();
   else startTurn();
 }
 
+// ERROR handling: a command that cannot be carried out. The reason goes to Serial and to the LCD.
 void rejectCommand(const char* reason) {
-  Serial.print("Rejected \"");
-  Serial.print(cmdBuf);
-  Serial.print("\": ");
-  Serial.println(reason);
+  Serial.print("Rejected \"");                    // ERROR handling
+  Serial.print(cmdBuf);                           // ERROR handling
+  Serial.print("\": ");                           // ERROR handling
+  Serial.println(reason);                         // ERROR handling
 
-  showLcdMessage(reason, LCD_MESSAGE_MS);       // the reason replaces LCD row 0 for a few seconds
+  showLcdMessage(reason, LCD_MESSAGE_MS);         // ERROR handling: the reason replaces LCD row 0 for a few seconds
 }
 
+// Reminds the user of the commands (Serial only)
 void printPrompt() {
-  Serial.println("Enter a command:  Move:<-50..50> (drive, cm)   or   Turn:<-180..180> (relative turn, deg)");
+  Serial.println("Commands: Move:<-50..50> cm | Turn:<-180..180> deg | find:<North|East|South|West> | Speed:<100..255> | calibrate");
 }

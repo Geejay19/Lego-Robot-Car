@@ -1,6 +1,7 @@
 // ============================================================
 // DRIVE (Move command): encoder distance + straight-line control
 // ============================================================
+// Starts a Move drive: clears the pulse counts and starts both wheels slowly
 void startDrive() {
   resetCounts();
   lastControlTime = millis();
@@ -13,6 +14,8 @@ void startDrive() {
   Serial.println(driveForwards ? "Driving forwards..." : "Driving backwards...");
 }
 
+// One non-blocking step of the drive. Called on every pass of loop() while a Move is active:
+// it counts the pulses, stops at the target, keeps the car straight and ramps the speed.
 void runDrive() {
   unsigned long now = millis();
 
