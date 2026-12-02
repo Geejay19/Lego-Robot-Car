@@ -58,6 +58,12 @@ bool parseNumber(const char* s, long &value) {
 }
 
 void handleCommand() {
+  if (controlMode == MODE_JOYSTICK) {         // in joystick mode the web page cannot move the car
+    Serial.print("Ignored in joystick mode: ");
+    Serial.println(cmdBuf);
+    return;
+  }
+
   if (hasPrefix(cmdBuf, "move:")) {
     handleDist(cmdBuf + 5);                   // "Move:" is 5 characters
   } else if (hasPrefix(cmdBuf, "turn:")) {

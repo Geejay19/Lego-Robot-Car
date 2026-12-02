@@ -73,3 +73,15 @@ void showCompassScreen() {
 
   lcdLine(3, "Face North + reset");
 }
+
+// Screen shown in joystick mode. Step 9 will add the joystick values here.
+void showJoystickScreen() {
+  unsigned long now = millis();
+  if (now - lastLcdTime < LCD_INTERVAL) return;   // redraw only every LCD_INTERVAL ms
+  lastLcdTime = now;
+
+  lcdLine(0, "Mode: JOYSTICK");
+  lcdLine(1, "Web commands off");
+  lcdLine(2, "");
+  lcdLine(3, "Button: ESP mode");
+}

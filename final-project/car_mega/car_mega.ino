@@ -42,6 +42,12 @@ const unsigned long CALIBRATION_RETRY_MS = 100; //wait between this much of time
 bool compassCalibrated = false;      // result of the last calibration
 bool showHeadingScreen = false;     // true: the LCD shows the offset and heading while idle
 
+// ---- Control mode (the joystick button switches between ESP and joystick) ----
+#define JOY_SW_PIN 19                         // joystick button, wired to ground when pressed (INPUT_PULLUP)
+const unsigned long BUTTON_DEBOUNCE_MS = 50;  // a press must stay stable this long to count
+enum ControlMode { MODE_ESP, MODE_JOYSTICK };
+ControlMode controlMode = MODE_ESP;           // the car starts in ESP mode
+
     
 
 // ---- Encoders ----
@@ -158,6 +164,8 @@ void setup() {
   attachInterrupt(digitalPinToInterrupt(ENCA_PIN), encoderLeftISR, FALLING);
   attachInterrupt(digitalPinToInterrupt(ENCB_PIN), encoderRightISR, FALLING);
 
+  pinMode(JOY_SW_PIN, INPUT_PULLUP);          // reads HIGH when not pressed, LOW when pressed
+
   lcd.begin(20, 4);
   showPrompt("");
   printPrompt();
@@ -167,7 +175,13 @@ void setup() {
 }
 
 void loop() {
+  checkModeButton();                          // the joystick button switches ESP / joystick mode
   checkSerialCommand();                       // a new command can arrive in any state
+
+  if (controlMode == MODE_JOYSTICK) {
+    showJoystickScreen();                     // Step 9 will drive the car from the joystick here
+    return;                                   // skip the ESP command handling below
+  }
 
   switch (runState) {
 
