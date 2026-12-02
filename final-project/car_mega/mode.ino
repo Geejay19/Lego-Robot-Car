@@ -29,14 +29,12 @@ void setControlMode(ControlMode newMode) {
   stopMotors();                               // never keep moving across a mode switch
   runState = WAIT_COMMAND;                    // cancel any drive or turn in progress
   controlMode = newMode;
-  lcd.clear();
-  lastLcdTime = 0;                            // redraw the new screen at once
+  lastLcdTime = 0;                            // redraw the screen at once
 
   if (newMode == MODE_JOYSTICK) {
-    showHeadingScreen = false;                // the joystick screen takes over the LCD
+    resetCounts();                            // the LCD then shows the distance driven with the joystick
     Serial.println("Mode: JOYSTICK");
   } else {
-    showHeadingScreen = true;                 // back to ESP mode: show the compass screen
     Serial.println("Mode: ESP");
     printPrompt();
   }

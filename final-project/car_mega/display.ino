@@ -1,5 +1,12 @@
 // ============================================================
-// LCD (no Serial output here)
+// LCD: one layout for both modes (no Serial output here)
+//
+//   row 0: mode and the latest ESP command (ESP mode)
+//          or the joystick values (joystick mode)
+//          - replaced for a few seconds by a message (error, calibration result)
+//   row 1: compass heading in degrees and its direction (N, NE, E ...)
+//   row 2: left wheel: pulse count and distance in cm
+//   row 3: right wheel: pulse count and distance in cm
 // ============================================================
 
 // Prints text on one row, cut or padded to exactly 20 characters
@@ -12,89 +19,65 @@ void lcdLine(byte row, const char* text) {
   }
 }
 
-// Screen shown until the first command
-void showPrompt(const char* msg) {
-  lcdLine(0, "Send in Serial:");
-  lcdLine(1, "Move:<-50..50>");
-  lcdLine(2, "Turn:<-180..180>");
-  lcdLine(3, msg);
+// Shows a short message on row 0 for 'durationMs' milliseconds.
+// Used for errors, rejected commands and the calibration result.
+void showLcdMessage(const char* text, unsigned long durationMs) {
+  strncpy(lcdMessage, text, sizeof(lcdMessage) - 1);
+  lcdMessage[sizeof(lcdMessage) - 1] = '\0';
+  lcdMessageUntil = millis() + durationMs;
+  lastLcdTime = 0;                              // redraw at once
 }
 
-// Status screen while turning or holding the heading
-void showStatus(float current, float error, const char* state) {
+// Tells the user the result of a calibration: the offset, or that it failed
+void showCalibrationMessage() {
+  char text[21];
+  if (compassCalibrated) {
+    snprintf(text, sizeof(text), "Offset %d.%d deg", headingOffsetTenths / 10, headingOffsetTenths % 10);
+  } else {
+    snprintf(text, sizeof(text), "Compass NOT set!");
+  }
+  showLcdMessage(text, LCD_CALIBRATION_MS);
+}
+
+// One wheel's row: pulse count and distance, for example "L:518 49.8cm"
+void lcdWheelLine(byte row, char label, unsigned long pulses) {
+  unsigned long cmTenths = (unsigned long)(pulses * 10.0 / PULSES_PER_CM);   // distance in 0.1 cm units
+  char text[21];
+  snprintf(text, sizeof(text), "%c:%lu %lu.%lucm", label, pulses, cmTenths / 10, cmTenths % 10);
+  lcdLine(row, text);
+}
+
+// Redraws the whole screen every LCD_INTERVAL milliseconds. Called on every pass of loop().
+void updateLcd() {
   unsigned long now = millis();
   if (now - lastLcdTime < LCD_INTERVAL) return;
   lastLcdTime = now;
 
-  lcdLine(0, activeCmd);
-
-  lcd.setCursor(0, 1);
-  lcd.print("Now:    ");
-  if (current >= 0) lcd.print(current, 1); else lcd.print("---");
-  lcd.print((char)223);
-  lcd.print("      ");
-
-  lcd.setCursor(0, 2);
-  lcd.print("Error:  ");
-  lcd.print(error, 1);
-  lcd.print("      ");
-
-  if (now < rejectUntil) lcdLine(3, rejectMsg);
-  else                   lcdLine(3, state);
-}
-
-// Screen shown after calibration, until the next command is accepted.
-// Shows the live heading, so car by hand and check E, S and W.
-void showCompassScreen() {
-  unsigned long now = millis();
-  if (now - lastLcdTime < LCD_INTERVAL) return;   // redraw only every LCD_INTERVAL ms
-  lastLcdTime = now;
-
-  lcdLine(0, compassCalibrated ? "Compass calibrated" : "Compass NOT set!");
-
-  lcd.setCursor(0, 1);
-  lcd.print("Offset: ");
-  lcd.print(headingOffsetTenths / 10.0, 1);
-  lcd.print((char)223);                           // degree symbol
-  lcd.print("      ");                            // clears leftover characters
-
-  lcd.setCursor(0, 2);
-  lcd.print("Heading: ");
-  int tenth = readHeadingTenths();                // corrected heading, -1 if the compass fails
-  if (tenth >= 0) {
-    lcd.print(tenth / 10.0, 1);
-    lcd.print((char)223);
-    lcd.print(' ');
-    lcd.print(directionName(tenth / 10.0));
+  // Row 0: a message, or the mode with the ESP command or the joystick values
+  char text[21];
+  if (now < lcdMessageUntil) {
+    lcdLine(0, lcdMessage);
+  } else if (controlMode == MODE_JOYSTICK) {
+    snprintf(text, sizeof(text), "JOY X:%d Y:%d", joyX, joyY);
+    lcdLine(0, text);
   } else {
-    lcd.print("---");
+    snprintf(text, sizeof(text), "ESP %s", activeCmd);
+    lcdLine(0, text);
   }
-  lcd.print("  ");
 
-  lcdLine(3, "Face North + reset");
-}
+  // Row 1: compass heading and direction, read with the calibration offset applied
+  int tenth = readHeadingTenths();
+  if (tenth >= 0) {
+    snprintf(text, sizeof(text), "H:%d.%d\xDF %s", tenth / 10, tenth % 10, directionName(tenth / 10.0));
+  } else {
+    snprintf(text, sizeof(text), "H:--- no compass");
+  }
+  lcdLine(1, text);
 
-// Screen shown in joystick mode: the raw stick values and the resulting wheel speeds.
-void showJoystickScreen() {
-  unsigned long now = millis();
-  if (now - lastLcdTime < LCD_INTERVAL) return;   // redraw only every LCD_INTERVAL ms
-  lastLcdTime = now;
-
-  lcdLine(0, "Mode: JOYSTICK");
-
-  lcd.setCursor(0, 1);
-  lcd.print("X:");
-  lcd.print(joyX);
-  lcd.print(" Y:");
-  lcd.print(joyY);
-  lcd.print("      ");                            // clears leftover characters
-
-  lcd.setCursor(0, 2);
-  lcd.print("L:");
-  lcd.print(joyLeftSpeed);
-  lcd.print(" R:");
-  lcd.print(joyRightSpeed);
-  lcd.print("      ");
-
-  lcdLine(3, "Button: ESP mode");
+  // Rows 2 and 3: both wheels. The encoders count pulses without a direction, so the
+  // distance always grows, also when driving backwards.
+  unsigned long leftPulses, rightPulses;
+  readCounts(leftPulses, rightPulses);
+  lcdWheelLine(2, 'L', leftPulses);
+  lcdWheelLine(3, 'R', rightPulses);
 }

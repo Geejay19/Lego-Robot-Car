@@ -53,9 +53,9 @@ void find_heading(int given_degree) {
     stopMotors();
     if (!compassErrorReported) {                // report the error only once
       Serial.println("ERROR: compass not responding - check wiring");
+      showLcdMessage("Compass error!", LCD_MESSAGE_MS);
       compassErrorReported = true;
     }
-    showStatus(-1, 0, "Compass error!");
     return;
   }
   compassErrorReported = false;
@@ -86,7 +86,6 @@ void find_heading(int given_degree) {
         int pwm = MIN_TURN_PWM + (int)((MAX_TURN_PWM - MIN_TURN_PWM) * span / RAMP_ZONE);
         spin(turnRight, pwm);
       }
-      showStatus(current, error, "Turning");
       break;
 
     case SETTLING:
@@ -103,7 +102,6 @@ void find_heading(int given_degree) {
           enterState(NUDGING);
         }
       }
-      showStatus(current, error, "Settling");
       break;
 
     case NUDGING:
@@ -113,7 +111,6 @@ void find_heading(int given_degree) {
         stopMotors();
         enterState(SETTLING);
       }
-      showStatus(current, error, "Nudging");
       break;
 
     case ALIGNED:
@@ -122,14 +119,11 @@ void find_heading(int given_degree) {
         // One-shot: done facing North. Go idle instead of continuing to
         // watch the heading and re-correct if the car gets bumped later -
         // that's the difference from the regular Turn: command below.
-        showStatus(current, error, findStatus);
+        showLcdMessage(findStatus, LCD_MESSAGE_MS);   // for example "Facing East"
         runState = WAIT_COMMAND;
         printPrompt();
       } else if (absError > RESTART_TOLERANCE) {  // car was turned by hand
         enterState(TURNING);
-        showStatus(current, error, "Aligned");     // LCD only, nothing on Serial
-      } else {
-        showStatus(current, error, "Aligned");     // LCD only, nothing on Serial
       }
       break;
   }

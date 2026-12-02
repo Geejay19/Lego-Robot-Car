@@ -30,9 +30,9 @@ void runJoystickMode() {
   if (JOY_INVERT_X) turn = -turn;
   if (JOY_INVERT_Y) throttle = -throttle;
 
-  joyLeftSpeed  = constrain(throttle + turn, -MAX_JOY_PWM, MAX_JOY_PWM);
-  joyRightSpeed = constrain(throttle - turn, -MAX_JOY_PWM, MAX_JOY_PWM);
+  int leftSpeed  = constrain(throttle + turn, -MAX_JOY_PWM, MAX_JOY_PWM);
+  int rightSpeed = constrain(throttle - turn, -MAX_JOY_PWM, MAX_JOY_PWM);
 
-  driveMotor(Motor_L_dir_pin, Motor_L_pwm_pin, joyLeftSpeed);
-  driveMotor(Motor_R_dir_pin, Motor_R_pwm_pin, joyRightSpeed);
+  driveMotor(Motor_L_dir_pin, Motor_L_pwm_pin, leftSpeed);
+  driveMotor(Motor_R_dir_pin, Motor_R_pwm_pin, rightSpeed);
 }

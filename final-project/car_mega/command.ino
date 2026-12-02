@@ -94,7 +94,7 @@ void handleDist(const char* arg) {
     return;
   }
   if (v < -MAX_DIST_CM || v > MAX_DIST_CM) {
-    rejectCommand("Value must be -50..50");
+    rejectCommand("Use -50..50 cm");
     return;
   }
   if (v == 0) {
@@ -136,13 +136,13 @@ void handleTurnRelative(const char* arg) {
     return;
   }
   if (v < -MAX_RELATIVE_TURN || v > MAX_RELATIVE_TURN) {
-    rejectCommand("Value must be -180..180");
+    rejectCommand("Use -180..180 deg");
     return;
   }
 
   int tenth = readHeadingTenths();
   if (tenth < 0) {
-    rejectCommand("Compass not responding");
+    rejectCommand("Compass not ready");
     return;
   }
   float current = tenth / 10.0;
@@ -191,7 +191,7 @@ void handleCalibrate(){
   stopMotors();                             // motor current can disturb the compass
   runState = WAIT_COMMAND;                  // cancel any drive or turn in progress
   compassCalibrated = calibrateCompass();  // read the compass and set the offset
-  showHeadingScreen = true;                 // show the new offset and heading on the LCD
+  showCalibrationMessage();                 // show the new offset on the LCD for a few seconds
   printPrompt();                            // tell the user the car is ready
   }
 
@@ -221,16 +221,11 @@ void handleSpeed(const char* arg) {
 // Common to both commands: remember it and start immediately
 void acceptCommand() {
   strncpy(activeCmd, cmdBuf, CMD_BUF_SIZE);
-  activeCmd[CMD_BUF_SIZE - 1] = '\0';
-  rejectUntil = 0;
+  activeCmd[CMD_BUF_SIZE - 1] = '\0';         // shown on LCD row 0 as the latest ESP command
 
   stopMotors();                               // cancel anything in progress
   runState = EXECUTING;
-  showHeadingScreen = false;                  // the command's own LCD screens take over
-
-  lcd.clear();
-  
-  lastLcdTime = 0;
+  lastLcdTime = 0;                            // show the new command on the LCD at once
 
   if (cmdType == CMD_DIST) startDrive();
   else startTurn();
@@ -242,13 +237,7 @@ void rejectCommand(const char* reason) {
   Serial.print("\": ");
   Serial.println(reason);
 
-  switch (runState) {
-    case WAIT_COMMAND: lcdLine(3, reason);      break;
-    case EXECUTING:                                   // keep the display running,
-      rejectMsg = reason;                             // show the error on row 3 for 2 s
-      rejectUntil = millis() + REJECT_SHOW_MS;
-      break;
-  }
+  showLcdMessage(reason, LCD_MESSAGE_MS);       // the reason replaces LCD row 0 for a few seconds
 }
 
 void printPrompt() {

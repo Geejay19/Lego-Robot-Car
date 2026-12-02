@@ -40,7 +40,6 @@ int headingOffsetTenths = 0;         // added to every raw reading so the refere
 const byte CALIBRATION_ATTEMPTS = 5; // Try to read the compass when calibrating
 const unsigned long CALIBRATION_RETRY_MS = 100; //wait between this much of time between those tries
 bool compassCalibrated = false;      // result of the last calibration
-bool showHeadingScreen = false;     // true: the LCD shows the offset and heading while idle
 
 // ---- Control mode (the joystick button switches between ESP and joystick) ----
 #define JOY_SW_PIN 19                         // joystick button, wired to ground when pressed (INPUT_PULLUP)
@@ -60,8 +59,6 @@ const bool JOY_INVERT_X = true;               // true: reversed after the first 
 const bool JOY_INVERT_Y = true;               // true: reversed after the first lab test (pushing up drove the wheels backward)
 int joyX = JOY_CENTER;                        // latest raw readings, shown on the LCD
 int joyY = JOY_CENTER;
-int joyLeftSpeed = 0;                         // latest wheel speeds (-255..255), shown on the LCD
-int joyRightSpeed = 0;
 
     
 
@@ -110,7 +107,12 @@ const bool  INVERT_TURN = false;              // set true if the car spins the w
 const unsigned long TURN_CONTROL_INTERVAL = 30;
 const long  MAX_RELATIVE_TURN = 180;          // sanity cap on a single Turn:<value> request
 
-const unsigned long LCD_INTERVAL = 200;
+// ---- LCD ----
+const unsigned long LCD_INTERVAL = 200;       // the screen is redrawn this often
+const unsigned long LCD_MESSAGE_MS = 2500;    // how long a message replaces row 0
+const unsigned long LCD_CALIBRATION_MS = 4000;// the calibration result is shown a little longer
+char lcdMessage[21] = "";                     // the message currently shown on row 0
+unsigned long lcdMessageUntil = 0;            // when that message disappears
 
 // ---- Serial command ----
 const byte CMD_BUF_SIZE = 24;
@@ -119,10 +121,6 @@ char activeCmd[CMD_BUF_SIZE];                 // last valid command (shown on th
 byte cmdLen = 0;
 unsigned long lastRxTime = 0;
 const unsigned long CMD_IDLE_MS = 200;        // silence that marks the end of a command
-
-const char* rejectMsg = "";
-unsigned long rejectUntil = 0;
-const unsigned long REJECT_SHOW_MS = 2000;
 
 // ---- Overall program state ----
 enum RunState { WAIT_COMMAND, EXECUTING };
@@ -182,29 +180,26 @@ void setup() {
   pinMode(JOY_SW_PIN, INPUT_PULLUP);          // reads HIGH when not pressed, LOW when pressed
 
   lcd.begin(20, 4);
-  showPrompt("");
   printPrompt();
 
   compassCalibrated = calibrateCompass(); // face the reference North before every reset!
-  showHeadingScreen = true;               // show offset and heading until the first command
+  showCalibrationMessage();               // show the offset on the LCD for a few seconds
 }
 
 void loop() {
   checkModeButton();                          // the joystick button switches ESP / joystick mode
   checkSerialCommand();                       // a new command can arrive in any state
+  updateLcd();                                // one screen layout for both modes
 
   if (controlMode == MODE_JOYSTICK) {
     runJoystickMode();                        // drive the car from the joystick
-    showJoystickScreen();                     // show the stick values and wheel speeds
     return;                                   // skip the ESP command handling below
   }
 
   switch (runState) {
 
     case WAIT_COMMAND:
-      if ( showHeadingScreen )
-        showCompassScreen();                  // live heading after calibration
-      break;                                  // otherwise nothing to do until a command arrives
+      break;                                  // nothing to do until a valid command arrives
 
     case EXECUTING:
       if (cmdType == CMD_DIST) runDrive();

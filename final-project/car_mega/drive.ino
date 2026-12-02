@@ -10,7 +10,6 @@ void startDrive() {
   drivePhase = DRIVE_RUN;
   drive(START_PWM, START_PWM);
 
-  lcdLine(0, driveForwards ? "Driving forwards" : "Driving backwards");
   Serial.println(driveForwards ? "Driving forwards..." : "Driving backwards...");
 }
 
@@ -45,9 +44,7 @@ void runDrive() {
   } else if (now - lastProgressTime > STALL_TIMEOUT) {
     stopMotors();
     Serial.println("ERROR: no encoder progress - check encoder wiring (5V!) and motors.");
-    lcd.clear();
-    lcdLine(0, "Stalled / no pulses");
-    lcdLine(3, "Send next command");
+    showLcdMessage("Stalled / no pulses", LCD_MESSAGE_MS);
     runState = WAIT_COMMAND;
     printPrompt();
     return;
@@ -72,24 +69,6 @@ void runDrive() {
   int pwmL = constrain(base - correction, 0, 255);
   int pwmR = constrain(base + correction, 0, 255);
   drive(pwmL, pwmR);
-
-  // 5) LCD progress (throttled)
-  if (now - lastLcdTime >= LCD_INTERVAL) {
-    lastLcdTime = now;
-    lcd.setCursor(0, 1);
-    lcd.print("L:");
-    lcd.print(l);
-    lcd.print(" R:");
-    lcd.print(r);
-    lcd.print("    ");
-    lcd.setCursor(0, 2);
-    lcd.print("Move: ");
-    lcd.print(avg / PULSES_PER_CM, 1);
-    lcd.print(" / ");
-    lcd.print((int)targetCm);
-    lcd.print(" cm  ");
-    lcdLine(3, (now < rejectUntil) ? rejectMsg : "");
-  }
 }
 
 // Printed ONCE when the drive is complete
@@ -108,19 +87,6 @@ void finishDrive() {
   Serial.print("Estimated distance: ");
   Serial.print(avg / PULSES_PER_CM, 1);
   Serial.println(" cm");
-
-  lcd.clear();
-  lcdLine(0, activeCmd);
-  lcd.setCursor(0, 1);
-  lcd.print("L:");
-  lcd.print(l);
-  lcd.print(" R:");
-  lcd.print(r);
-  lcd.setCursor(0, 2);
-  lcd.print("Est: ");
-  lcd.print(avg / PULSES_PER_CM, 1);
-  lcd.print(" cm");
-  lcdLine(3, "Send next command");
 
   runState = WAIT_COMMAND;
   printPrompt();
