@@ -29,3 +29,16 @@ void stopMotors() {
   analogWrite(Motor_L_pwm_pin, 0);
   analogWrite(Motor_R_pwm_pin, 0);
 }
+
+// Drives ONE motor with a signed speed (-255..255): positive = forward, negative = backward.
+// Used by the joystick, where each wheel gets its own speed.
+void driveMotor(int dirPin, int pwmPin, int speed) {
+  speed = constrain(speed, -255, 255);
+  if (speed >= 0) {
+    digitalWrite(dirPin, Motor_forward);
+    analogWrite(pwmPin, speed);
+  } else {
+    digitalWrite(dirPin, Motor_return);
+    analogWrite(pwmPin, -speed);              // the PWM value itself must be positive
+  }
+}

@@ -74,14 +74,27 @@ void showCompassScreen() {
   lcdLine(3, "Face North + reset");
 }
 
-// Screen shown in joystick mode. Step 9 will add the joystick values here.
+// Screen shown in joystick mode: the raw stick values and the resulting wheel speeds.
 void showJoystickScreen() {
   unsigned long now = millis();
   if (now - lastLcdTime < LCD_INTERVAL) return;   // redraw only every LCD_INTERVAL ms
   lastLcdTime = now;
 
   lcdLine(0, "Mode: JOYSTICK");
-  lcdLine(1, "Web commands off");
-  lcdLine(2, "");
+
+  lcd.setCursor(0, 1);
+  lcd.print("X:");
+  lcd.print(joyX);
+  lcd.print(" Y:");
+  lcd.print(joyY);
+  lcd.print("      ");                            // clears leftover characters
+
+  lcd.setCursor(0, 2);
+  lcd.print("L:");
+  lcd.print(joyLeftSpeed);
+  lcd.print(" R:");
+  lcd.print(joyRightSpeed);
+  lcd.print("      ");
+
   lcdLine(3, "Button: ESP mode");
 }

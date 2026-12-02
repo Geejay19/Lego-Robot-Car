@@ -48,6 +48,21 @@ const unsigned long BUTTON_DEBOUNCE_MS = 50;  // a press must stay stable this l
 enum ControlMode { MODE_ESP, MODE_JOYSTICK };
 ControlMode controlMode = MODE_ESP;           // the car starts in ESP mode
 
+// ---- Joystick driving (analog X on A9, analog Y on A8) ----
+#define JOY_X_PIN A9                          // left / right
+#define JOY_Y_PIN A8                          // up / down
+const int  JOY_CENTER   = 512;                // resting reading (0-1023)
+const int  JOY_DEADZONE = 10;                 // readings this close to the centre count as 0 (raise it if the car creeps)
+const int  JOY_MAX_DEV  = 512;                // largest possible distance from the centre
+const int  MAX_JOY_PWM  = 255;                // full motor power
+const int  MIN_JOY_PWM  = 0;                  // 0 = the speed starts from 0 outside the dead zone (60 made the car creep at rest)
+const bool JOY_INVERT_X = true;               // true: reversed after the first lab test (pushing right turned the car left)
+const bool JOY_INVERT_Y = true;               // true: reversed after the first lab test (pushing up drove the wheels backward)
+int joyX = JOY_CENTER;                        // latest raw readings, shown on the LCD
+int joyY = JOY_CENTER;
+int joyLeftSpeed = 0;                         // latest wheel speeds (-255..255), shown on the LCD
+int joyRightSpeed = 0;
+
     
 
 // ---- Encoders ----
@@ -179,7 +194,8 @@ void loop() {
   checkSerialCommand();                       // a new command can arrive in any state
 
   if (controlMode == MODE_JOYSTICK) {
-    showJoystickScreen();                     // Step 9 will drive the car from the joystick here
+    runJoystickMode();                        // drive the car from the joystick
+    showJoystickScreen();                     // show the stick values and wheel speeds
     return;                                   // skip the ESP command handling below
   }
 
