@@ -17,9 +17,58 @@ float shortestAngle(float target, float current) {
   return e;
 }
 
+// ERROR handling: detects a turn that is stuck (the heading does not change although the
+// motors are spinning the car) and answers in three stages:
+//   1st time: try harder (full power)
+//   2nd time: try the other way for a moment
+//   3rd time: give up, stop the motors and show the error on the LCD
+// Returns true if the turn was abandoned and the car has stopped.
+bool checkTurnStuck(float current) {
+  unsigned long now = millis();                                         // ERROR handling
+
+  if (progressReset || now < reverseUntil) {                            // ERROR handling
+    turnProgressHeading = current;                                      // ERROR handling
+    turnProgressTime = now;                                             // ERROR handling
+    progressReset = false;                                              // ERROR handling
+    return false;                                                       // ERROR handling
+  }
+
+  if (fabs(shortestAngle(current, turnProgressHeading)) >= STUCK_MIN_CHANGE_DEG) {   // ERROR handling
+    turnProgressHeading = current;                                      // ERROR handling: the car is turning
+    turnProgressTime = now;                                             // ERROR handling
+    return false;                                                       // ERROR handling
+  }
+
+  if (now - turnProgressTime < STUCK_TIMEOUT_MS) return false;          // ERROR handling: not stuck for long enough yet
+
+  turnProgressTime = now;                                               // ERROR handling: start timing the next attempt
+  stuckAttempts++;                                                      // ERROR handling
+
+  if (stuckAttempts == 1) {                                             // ERROR handling: first try, full power
+    turnBoost = true;                                                   // ERROR handling
+    Serial.println("ERROR: turn stuck - trying harder (full power)");   // ERROR handling
+    showLcdMessage("Turn stuck: harder", LCD_MESSAGE_MS);               // ERROR handling
+  } else if (stuckAttempts == 2) {                                      // ERROR handling: second try, the other way
+    reverseUntil = now + STUCK_REVERSE_MS;                              // ERROR handling
+    Serial.println("ERROR: turn stuck - trying the other way");         // ERROR handling
+    showLcdMessage("Turn stuck: reverse", LCD_MESSAGE_MS);              // ERROR handling
+  } else {                                                              // ERROR handling: third time, give up
+    stopMotors();                                                       // ERROR handling
+    runState = WAIT_COMMAND;                                            // ERROR handling: cancel the turn
+    Serial.println("ERROR: turn stuck - gave up, motors stopped");      // ERROR handling
+    showLcdMessage("TURN STUCK - STOP", LCD_ERROR_MS);                  // ERROR handling
+    printPrompt();                                                      // ERROR handling
+    return true;                                                        // ERROR handling
+  }
+  return false;                                                         // ERROR handling
+}
+
 // priints the turn plan
 void startTurn() {
   lastControlTime = millis();
+  stuckAttempts = 0;                            // ERROR handling: a new turn starts with a clean slate
+  turnBoost = false;                            // ERROR handling
+  reverseUntil = 0;                             // ERROR handling
   enterState(TURNING);
 
   // Show the plan once, so the shortest-path choice can be checked
@@ -49,16 +98,16 @@ void find_heading(int given_degree) {
   int target = normalizeHeading(given_degree);
 
   int tenth = readHeadingTenths();
-  if (tenth < 0) {
-    stopMotors();
-    if (!compassErrorReported) {                // report the error only once
-      Serial.println("ERROR: compass not responding - check wiring");
-      showLcdMessage("Compass error!", LCD_MESSAGE_MS);
-      compassErrorReported = true;
+  if (tenth < 0) {                                              // ERROR handling: the compass did not answer
+    stopMotors();                                               // ERROR handling
+    if (!compassErrorReported) {                                // ERROR handling: report the error only once
+      Serial.println("ERROR: compass not responding - check wiring");   // ERROR handling
+      showLcdMessage("Compass error!", LCD_ERROR_MS);           // ERROR handling
+      compassErrorReported = true;                              // ERROR handling
     }
-    return;
+    return;                                                     // ERROR handling
   }
-  compassErrorReported = false;
+  compassErrorReported = false;                                 // ERROR handling
   float current = tenth / 10.0;
 
   float error = shortestAngle(target, current);   // -180 .. +180
@@ -71,6 +120,8 @@ void find_heading(int given_degree) {
         stopMotors();                           // coasting finishes the turn
         enterState(SETTLING);
       } else {
+        if (checkTurnStuck(current)) return;    // ERROR handling: the turn was abandoned, the car has stopped
+
         // Direction = sign of the shortest-path error. Close to the opposite
         // heading (about 180 deg) that sign could flip because of compass noise,
         // so there the direction chosen at the start of the turn is kept.
@@ -84,7 +135,10 @@ void find_heading(int given_degree) {
         // Speed ramps down linearly from MAX to MIN as the target gets closer
         float span = constrain(absError - COAST_ANGLE, 0, RAMP_ZONE);
         int pwm = MIN_TURN_PWM + (int)((MAX_TURN_PWM - MIN_TURN_PWM) * span / RAMP_ZONE);
-        spin(turnRight, pwm);
+        if (turnBoost) pwm = STUCK_BOOST_PWM;   // ERROR handling: stuck before, so use full power
+        bool spinRight = turnRight;
+        if (now < reverseUntil) spinRight = !turnRight;   // ERROR handling: stuck twice, spin the other way for a moment
+        spin(spinRight, pwm);
       }
       break;
 
@@ -132,7 +186,10 @@ void find_heading(int given_degree) {
 void enterState(TurnState s) {
   turnState = s;
   stateStart = millis();
-  if (s == TURNING) directionLocked = false;    // choose the direction again for a new turn
+  if (s == TURNING) {
+    directionLocked = false;                    // choose the direction again for a new turn
+    progressReset = true;                       // ERROR handling: measure the turn progress from here
+  }
 }
 
 // Printed ONCE, when the car has become aligned

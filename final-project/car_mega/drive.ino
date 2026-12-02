@@ -37,17 +37,17 @@ void runDrive() {
     return;
   }
 
-  // 2) Safety: encoders not advancing -> stop
+  // 2) ERROR handling: safety, the encoders are not advancing -> stop
   if (avg > lastAvgPulses) {
     lastAvgPulses = avg;
     lastProgressTime = now;
-  } else if (now - lastProgressTime > STALL_TIMEOUT) {
-    stopMotors();
-    Serial.println("ERROR: no encoder progress - check encoder wiring (5V!) and motors.");
-    showLcdMessage("Stalled / no pulses", LCD_MESSAGE_MS);
-    runState = WAIT_COMMAND;
-    printPrompt();
-    return;
+  } else if (now - lastProgressTime > STALL_TIMEOUT) {                                 // ERROR handling
+    stopMotors();                                                                      // ERROR handling
+    Serial.println("ERROR: no encoder progress - check encoder wiring (5V!) and motors.");   // ERROR handling
+    showLcdMessage("Stalled / no pulses", LCD_ERROR_MS);                               // ERROR handling
+    runState = WAIT_COMMAND;                                                           // ERROR handling
+    printPrompt();                                                                     // ERROR handling
+    return;                                                                            // ERROR handling
   }
 
   // 3) Pick base speed (slow down near the end, ramp up at the start)

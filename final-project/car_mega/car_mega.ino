@@ -107,10 +107,17 @@ const bool  INVERT_TURN = false;              // set true if the car spins the w
 const unsigned long TURN_CONTROL_INTERVAL = 30;
 const long  MAX_RELATIVE_TURN = 180;          // sanity cap on a single Turn:<value> request
 
+// ---- Stuck-turn error handling ----
+const unsigned long STUCK_TIMEOUT_MS = 1200;  // ERROR handling: no heading change for this long = the car is stuck
+const float STUCK_MIN_CHANGE_DEG = 3.0;       // ERROR handling: a heading change below this counts as no progress
+const unsigned long STUCK_REVERSE_MS = 1000;  // ERROR handling: how long to spin the other way on the second try
+const int   STUCK_BOOST_PWM = 255;            // ERROR handling: full power for the "try harder" attempt
+
 // ---- LCD ----
 const unsigned long LCD_INTERVAL = 200;       // the screen is redrawn this often
 const unsigned long LCD_MESSAGE_MS = 2500;    // how long a message replaces row 0
 const unsigned long LCD_CALIBRATION_MS = 4000;// the calibration result is shown a little longer
+const unsigned long LCD_ERROR_MS = 6000;      // ERROR handling: a final error stays on the LCD this long
 char lcdMessage[21] = "";                     // the message currently shown on row 0
 unsigned long lcdMessageUntil = 0;            // when that message disappears
 
@@ -156,6 +163,12 @@ bool nudgeRight = true;
 bool turnRight = true;                        // direction of the current turn
 bool directionLocked = false;
 bool compassErrorReported = false;
+byte stuckAttempts = 0;                       // ERROR handling: 0 = normal, 1 = tried harder, 2 = tried the other way
+bool turnBoost = false;                       // ERROR handling: true = spin at full power
+unsigned long reverseUntil = 0;               // ERROR handling: spin the other way until this time
+bool progressReset = true;                    // ERROR handling: start measuring progress again
+float turnProgressHeading = 0;                // ERROR handling: the heading when progress was last seen
+unsigned long turnProgressTime = 0;           // ERROR handling: the time when progress was last seen
 
 
 // ============================================================
