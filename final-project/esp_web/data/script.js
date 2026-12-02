@@ -68,3 +68,30 @@ function calibrateCompass(){
 	fetch('/calibrate');				// Sends a request to the ESP's new /calibrate route
 	console.log("Calibrate Compass requested");	// Log it to the console for debugging
 }
+
+
+// Speed box. Checks the value first and only sends it to the car when it is valid.
+// These limits must match MIN_SPEED_PWM and MAX_SPEED_PWM on the Mega.
+const MIN_SPEED = 100;
+const MAX_SPEED = 255;
+
+function setSpeed() {
+	const input = document.getElementById('speedInput');
+	const warning = document.getElementById('speedWarning');
+	const text = input.value.trim();				// Remove spaces around the text
+
+	// A valid speed is digits only, so "abc", "12x", "1.5", "-5" and an empty box all fail
+	const isWholeNumber = /^[0-9]+$/.test(text);
+	const speed = Number(text);
+
+	if (!isWholeNumber || speed < MIN_SPEED || speed > MAX_SPEED) {
+		input.classList.add('invalid');				// Red outline (see style.css)
+		warning.textContent = `⚠ ${MIN_SPEED}-${MAX_SPEED}`;	// Warning symbol and the allowed range
+		return;									// Do not send anything
+	}
+
+	input.classList.remove('invalid');				// Clear any earlier warning
+	warning.textContent = '';
+	fetch(`/speed?value=${speed}`);				// Send the speed to the ESP
+	console.log("Speed", speed);					// Log it to the console for debugging
+}

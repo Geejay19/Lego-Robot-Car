@@ -51,11 +51,12 @@ void setup() {
 
 
   // Define custom actions/function calls for specific URLs (ie when a button press from webpage requests a particular URL)
-  server.on("/forwards10", [](){ handleMove(10); });      // When requesting URL "/forwards10", call the handleMove function with parameter 10
+  server.on("/forwards10", [](){ handleMove(10); });    // When requesting URL "/forwards10", call the handleMove function with parameter 10
   server.on("/forwards50", [](){ handleMove(50); });    // [](){ handleMove(x); } is a lambda function that contains the code
-  server.on("/backwards10", [](){ handleMove(-10); });    // to be executed when the route is visited. These lambda functions call
+  server.on("/backwards10", [](){ handleMove(-10); });  // to be executed when the route is visited. These lambda functions call
   server.on("/backwards50", [](){ handleMove(-50); });  // handleMove(x) as soon as it's triggered.
   server.on("/compass", handleCompass);                 // When requesting URL "/compass", call the handleCompass function
+  server.on("/speed", handleSpeed);                     // the speed box: "/speed?value=150" sends Speed:150 to the Mega
   server.on("/findnorth", [](){ handleFind("North" ); });   // the four "Find" buttons all use handleFind                                             // the four "Find" buttons all use handleFind
   server.on("/findeast", [](){ handleFind("East"); });
   server.on("/findsouth", [](){ handleFind("South"); });
@@ -106,6 +107,19 @@ void handleFind( const char* direction ) {
   Serial.println("find:" + String(direction));  // Print the command for the Arduino Mega
   server.send(200);  // Send a 200 OK response to the browser
   }
+
+
+// Handles the speed box (like "/speed?value=150"). The ESP only passes the value on as
+// "Speed:<value>"; the web page and the Mega both check that it is in range.
+void handleSpeed() {
+  if (server.hasArg("value")) {                     // Check that the request has a "value" argument
+    Serial.println("Speed:" + server.arg("value")); // Print the command for the Arduino Mega
+    server.send(200);                               // Send a 200 OK response to the browser
+  } else {
+    server.send(400, "text/plain", "Missing value"); // Tell the browser something is wrong
+  }
+}
+
 
 
 // Handles the "Calibrate" button. Just prints the fixed command "calibrate" to the

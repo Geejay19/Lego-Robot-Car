@@ -70,6 +70,8 @@ void handleCommand() {
     handleFind( "South" , 180 );
   } else if ( hasPrefix(cmdBuf, "find:west")){
     handleFind( "West" , 270 );
+  } else if ( hasPrefix(cmdBuf, "speed:")) {
+    handleSpeed( cmdBuf + 6 );  // "Speed:" is 6 characters
   } else if ( hasPrefix( cmdBuf, "calibrate")){
     handleCalibrate();
   } 
@@ -156,6 +158,7 @@ void handleTurnRelative(const char* arg) {
 }
 
 
+
 // ---- find:<direction> ---- one-shot turn to a compass heading.
 // name is shown on the LCD; heading is the target (0 N, 90 E, 180 S, 270 W).
 void handleFind( const char* name, int heading){
@@ -174,6 +177,8 @@ void handleFind( const char* name, int heading){
   acceptCommand();
   }
 
+
+
 // ---- calibrate ---- face the reference North first.
 // Stops everything and stores a new compass offset.
 void handleCalibrate(){
@@ -183,6 +188,29 @@ void handleCalibrate(){
   showHeadingScreen = true;                 // show the new offset and heading on the LCD
   printPrompt();                            // tell the user the car is ready
   }
+
+
+
+// ---- Speed:<value> ---- sets the driving speed (PWM) used by Move commands.
+// The value must be a whole number between MIN_SPEED_PWM and MAX_SPEED_PWM.
+void handleSpeed(const char* arg) {
+  long v;
+  if (!parseNumber(arg, v)) {
+    rejectCommand("Not a valid number");
+    return;
+  }
+  if (v < MIN_SPEED_PWM || v > MAX_SPEED_PWM) {
+    rejectCommand("Speed 100..255 only");     // keep in step with the two limits
+    return;
+  }
+
+  drivePwm = (int)v;                          // takes effect on the next drive
+  Serial.print("Speed set to ");
+  Serial.println(drivePwm);
+}
+
+
+
 
 // Common to both commands: remember it and start immediately
 void acceptCommand() {

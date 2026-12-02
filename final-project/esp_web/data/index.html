@@ -16,6 +16,15 @@
 		<button class="button button2" onclick="backwards10()">BACKWARDS<br>10cm</button>
 		<button class="button button2" onclick="backwards50()">BACKWARDS<br>50cm</button>
 	</div>
+
+	<!-- Speed box: setSpeed() in script.js checks the value before sending it to the car -->
+	<div class="speed-row">
+		<label for="speedInput">Speed:</label>
+		<input type="text" id="speedInput" inputmode="numeric" maxlength="3" placeholder="100-255" onkeydown="if (event.key === 'Enter') setSpeed()">
+		<button class="speed-button" onclick="setSpeed()">Set</button>
+		<span id="speedWarning" class="speed-warning"></span>
+	</div>
+
 	<h1>Compass Control</h1>
 		<!-- Below is a code row for a slider you can drag left or right.
 		It lets you choose a number between -180 and 180, with steps of 5.

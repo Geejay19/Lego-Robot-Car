@@ -55,11 +55,11 @@ void runDrive() {
 
   // 3) Pick base speed (slow down near the end, ramp up at the start)
   long remaining = targetPulses - (long)avg;
-  int base = (remaining < slowdownPulses) ? SLOW_PWM : BASE_PWM;
+  int base = (remaining < slowdownPulses) ? min(SLOW_PWM,drivePwm) : drivePwm;
 
   unsigned long sinceStart = now - runStartTime;
   if (sinceStart < RAMP_TIME_MS) {
-    int rampPwm = START_PWM + (long)(BASE_PWM - START_PWM) * sinceStart / RAMP_TIME_MS;
+    int rampPwm = START_PWM + (long)(drivePwm - START_PWM) * sinceStart / RAMP_TIME_MS;
     base = min(base, rampPwm);
   }
 

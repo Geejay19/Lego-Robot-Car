@@ -84,3 +84,47 @@ html {
   width: 100%;				/* The box for the number will be as wide as the whole screen */
   text-align: center;		/* The number will be in the middle */
 }
+
+/* The speed box (label, text box, Set button and warning in one row) */
+.speed-row {
+  display: flex;			/* Put the items side by side */
+  flex-wrap: wrap;			/* Wrap onto a second line on a narrow screen */
+  align-items: center;		/* Line the items up vertically */
+  justify-content: center;	/* Center the row */
+  gap: 10px;				/* Space between the items */
+  max-width: 400px;			/* Same width as the button boxes */
+  margin-top: 20px;
+}
+
+.speed-row label {
+  font-size: 24px;			/* The "Speed:" text matches the button text size */
+}
+
+#speedInput {
+  width: 90px;				/* Enough for three digits */
+  font-size: 24px;
+  padding: 6px;
+  text-align: center;
+  border: 2px solid #555555;/* Dark grey outline, like the slider */
+  border-radius: 5px;
+}
+
+#speedInput.invalid {
+  border-color: #d32f2f;	/* Red outline while the value is wrong */
+}
+
+.speed-button {
+  background-color: #46ff46;/* Green, like the drive buttons */
+  color: #555555;
+  border: none;
+  font-size: 20px;
+  padding: 10px 20px;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+.speed-warning {
+  color: #d32f2f;			/* Red warning symbol and text */
+  font-size: 20px;
+  font-weight: bold;
+}
