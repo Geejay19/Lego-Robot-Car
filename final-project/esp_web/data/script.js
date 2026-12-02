@@ -44,6 +44,23 @@ function findNorth() {
 	console.log("Find North requested");	// Log it to the console for debugging
 }
 
+// Find East, South and West buttons. Like findNorth(): the ESP prints "find:<direction>"
+// on its Serial line, and the Mega turns the car to that compass direction once.
+function findEast() {
+	fetch('/findeast'); // Sends a request to the ESP's new /findeast route
+	console.log("Find East requested"); // Log it to the console for debugging
+}
+
+function findSouth() {
+	fetch('/findsouth'); // Sends a request to the ESP's new /findsouth route
+	console.log("Find South requested"); // Log it to the console for debugging
+}
+
+function findWest() {
+	fetch('/findwest'); // Sends a request to the ESP's new /findwest route
+	console.log("Find West requested"); // Log it to the console for debugging
+}
+
 function calibrateCompass(){
 	if (!confirm("Is the car stopped and facing the reference North?"))
 		return; //cancel: do nothing

@@ -63,11 +63,18 @@ void handleCommand() {
   } else if (hasPrefix(cmdBuf, "turn:")) {
     handleTurnRelative(cmdBuf + 5);           // "Turn:" is 5 characters
   } else if (hasPrefix(cmdBuf, "find:north")) {
-    handleFindNorth();                        // exact command, no argument to parse
+    handleFind( "North", 0 );                        // exact command, no argument to parse
+  } else if ( hasPrefix(cmdBuf, "find:east")){
+    handleFind( "East" , 90 );
+  } else if ( hasPrefix(cmdBuf, "find:south")){
+    handleFind( "South" , 180 );
+  } else if ( hasPrefix(cmdBuf, "find:west")){
+    handleFind( "West" , 270 );
   } else if ( hasPrefix( cmdBuf, "calibrate")){
     handleCalibrate();
-    } else {
-    rejectCommand("Use Move:, Turn: or find:North");
+  } 
+  else {
+    rejectCommand("Unknown command");
   }
 }
 
@@ -121,7 +128,7 @@ void handleTurnRelative(const char* arg) {
     return;
   }
   if (v < -MAX_RELATIVE_TURN || v > MAX_RELATIVE_TURN) {
-    rejectCommand("Value must be -360..360");
+    rejectCommand("Value must be -180..180");
     return;
   }
 
@@ -148,20 +155,24 @@ void handleTurnRelative(const char* arg) {
   acceptCommand();
 }
 
-// ---- find:North ----  one-shot turn to compass heading 0 (North).
-// Reuses the same turning machinery as Turn:, but is flagged with its
-// own CmdType so the ALIGNED state (further down) knows to stop watching
-// once it's done, instead of continuously re-correcting like Turn: does.
-void handleFindNorth() {
-  targetHeading = 0;                          // North
-  cmdType = CMD_FIND_NORTH;
+
+// ---- find:<direction> ---- one-shot turn to a compass heading.
+// name is shown on the LCD; heading is the target (0 N, 90 E, 180 S, 270 W).
+void handleFind( const char* name, int heading){
+  targetHeading = heading;
+  cmdType = CMD_FIND_HEADING;
+  snprintf(findStatus, sizeof(findStatus), "Facing %s", name);   // text for the LCD
 
   Serial.print("Command: ");
   Serial.println(cmdBuf);
-  Serial.println("Finding North (one-shot, target 0 deg)");
+  Serial.print("Finding ");
+  Serial.print(name);
+  Serial.print(" (one-shot, target ");
+  Serial.print(heading);
+  Serial.println(" deg)");
 
   acceptCommand();
-}
+  }
 
 // ---- calibrate ---- face the reference North first.
 // Stops everything and stores a new compass offset.
@@ -188,7 +199,7 @@ void acceptCommand() {
   lastLcdTime = 0;
 
   if (cmdType == CMD_DIST) startDrive();
-  else                     startTurn();
+  else startTurn();
 }
 
 void rejectCommand(const char* reason) {
@@ -207,5 +218,5 @@ void rejectCommand(const char* reason) {
 }
 
 void printPrompt() {
-  Serial.println("Enter a command:  Move:<-50..50> (drive, cm)   or   Turn:<-360..360> (relative turn, deg)");
+  Serial.println("Enter a command:  Move:<-50..50> (drive, cm)   or   Turn:<-180..180> (relative turn, deg)");
 }

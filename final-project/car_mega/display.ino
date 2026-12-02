@@ -16,7 +16,7 @@ void lcdLine(byte row, const char* text) {
 void showPrompt(const char* msg) {
   lcdLine(0, "Send in Serial:");
   lcdLine(1, "Move:<-50..50>");
-  lcdLine(2, "Turn:<-360..360>");
+  lcdLine(2, "Turn:<-180..180>");
   lcdLine(3, msg);
 }
 

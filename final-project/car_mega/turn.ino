@@ -118,11 +118,11 @@ void find_heading(int given_degree) {
 
     case ALIGNED:
       stopMotors();
-      if (cmdType == CMD_FIND_NORTH) {
+      if (cmdType == CMD_FIND_HEADING) {
         // One-shot: done facing North. Go idle instead of continuing to
         // watch the heading and re-correct if the car gets bumped later -
         // that's the difference from the regular Turn: command below.
-        showStatus(current, error, "Facing North");
+        showStatus(current, error, findStatus);
         runState = WAIT_COMMAND;
         printPrompt();
       } else if (absError > RESTART_TOLERANCE) {  // car was turned by hand

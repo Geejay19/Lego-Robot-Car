@@ -56,7 +56,10 @@ void setup() {
   server.on("/backwards10", [](){ handleMove(-10); });    // to be executed when the route is visited. These lambda functions call
   server.on("/backwards50", [](){ handleMove(-50); });  // handleMove(x) as soon as it's triggered.
   server.on("/compass", handleCompass);                 // When requesting URL "/compass", call the handleCompass function
-  server.on("/findnorth", handleFindNorth);             // when the "Find North" button is clicked, call handleFindNorth
+  server.on("/findnorth", [](){ handleFind("North" ); });   // the four "Find" buttons all use handleFind                                             // the four "Find" buttons all use handleFind
+  server.on("/findeast", [](){ handleFind("East"); });
+  server.on("/findsouth", [](){ handleFind("South"); });
+  server.on("/findwest", [](){ handleFind("West"); });  
   server.on("/calibrate", handleCalibrate);              // when the "Calibrate" button is clicked, call handleCalibrate
 
 
@@ -97,13 +100,13 @@ void handleCompass() {
 }
 
 
-// Exercise 3: handles the "Find North" button click.
-// Just prints the fixed command "find:North" to the Serial bus - the Mega
-// is the one that actually knows the compass heading and does the turning.
-void handleFindNorth() {
-  Serial.println("find:North");                     // Print the command to the serial monitor for Arduino Mega
-  server.send(200);                                 // Send a 200 OK response to the client (browser)
-}
+// Handles the four "Find" buttons. Prints the command, such as "find:East", to the
+// Serial bus: the Mega knows the compass heading and does the turning.
+void handleFind( const char* direction ) {
+  Serial.println("find:" + String(direction));  // Print the command for the Arduino Mega
+  server.send(200);  // Send a 200 OK response to the browser
+  }
+
 
 // Handles the "Calibrate" button. Just prints the fixed command "calibrate" to the
 // Serial bus: the Mega reads the compass and stores the new offset itself.

@@ -7,8 +7,8 @@
 >>    Turn:<value>   value can be negative or positive, a RELATIVE
 >>                   turn amount in degrees from the CURRENT heading.
 >>                   Positive = turn right, negative = turn left.
->>    find:North     turns the car to face North ONCE. Unlike Turn:,
->>                   it does not keep re-correcting afterwards.
+>>    find:<North|East|South|West>     turns the car to face North ONCE. Unlike Turn:,
+>>                                     it does not keep re-correcting afterwards.
 >>
 >>  The car starts moving as soon as a valid command is received.
 >>  The car always turns the SHORTEST way to the wanted heading.
@@ -84,7 +84,7 @@ const unsigned long NUDGE_MS = 50;
 const float BIG_ERROR = 25.0;
 const bool  INVERT_TURN = false;              // set true if the car spins the wrong way
 const unsigned long TURN_CONTROL_INTERVAL = 30;
-const long  MAX_RELATIVE_TURN = 360;          // sanity cap on a single Turn:<value> request
+const long  MAX_RELATIVE_TURN = 180;          // sanity cap on a single Turn:<value> request
 
 const unsigned long LCD_INTERVAL = 200;
 
@@ -104,8 +104,9 @@ const unsigned long REJECT_SHOW_MS = 2000;
 enum RunState { WAIT_COMMAND, EXECUTING };
 RunState runState = WAIT_COMMAND;
 
-enum CmdType { CMD_NONE, CMD_DIST, CMD_DEGREE, CMD_FIND_NORTH };
+enum CmdType { CMD_NONE, CMD_DIST, CMD_DEGREE, CMD_FIND_HEADING };
 CmdType cmdType = CMD_NONE;
+char findStatus[21] = ""; // LCD text when a find command finishes, e.g. "Facing East"
 
 unsigned long lastControlTime = 0;
 unsigned long lastLcdTime = 0;
