@@ -64,7 +64,9 @@ void handleCommand() {
     handleTurnRelative(cmdBuf + 5);           // "Turn:" is 5 characters
   } else if (hasPrefix(cmdBuf, "find:north")) {
     handleFindNorth();                        // exact command, no argument to parse
-  } else {
+  } else if ( hasPrefix( cmdBuf, "calibrate")){
+    handleCalibrate();
+    } else {
     rejectCommand("Use Move:, Turn: or find:North");
   }
 }
@@ -123,7 +125,7 @@ void handleTurnRelative(const char* arg) {
     return;
   }
 
-  int tenth = readBearing16bit();
+  int tenth = readHeadingTenths();
   if (tenth < 0) {
     rejectCommand("Compass not responding");
     return;
@@ -161,6 +163,16 @@ void handleFindNorth() {
   acceptCommand();
 }
 
+// ---- calibrate ---- face the reference North first.
+// Stops everything and stores a new compass offset.
+void handleCalibrate(){
+  stopMotors();                             // motor current can disturb the compass
+  runState = WAIT_COMMAND;                  // cancel any drive or turn in progress
+  compassCalibrated = calibrateCompass();  // read the compass and set the offset
+  showHeadingScreen = true;                 // show the new offset and heading on the LCD
+  printPrompt();                            // tell the user the car is ready
+  }
+
 // Common to both commands: remember it and start immediately
 void acceptCommand() {
   strncpy(activeCmd, cmdBuf, CMD_BUF_SIZE);
@@ -169,8 +181,10 @@ void acceptCommand() {
 
   stopMotors();                               // cancel anything in progress
   runState = EXECUTING;
+  showHeadingScreen = false;                  // the command's own LCD screens take over
 
   lcd.clear();
+  
   lastLcdTime = 0;
 
   if (cmdType == CMD_DIST) startDrive();

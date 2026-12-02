@@ -36,6 +36,13 @@
 // ---- Compass (CMPS14, I2C: SDA = 20, SCL = 21) ----
 #define CMPS14_ADDRESS     0x60      // datasheet 0xC0 >> 1
 #define BEARING_16BIT_REG  0x02      // high byte 0x02, low byte 0x03
+int headingOffsetTenths = 0;         // added to every raw reading so the reference North reads 0
+const byte CALIBRATION_ATTEMPTS = 5; // Try to read the compass when calibrating
+const unsigned long CALIBRATION_RETRY_MS = 100; //wait between this much of time between those tries
+bool compassCalibrated = false;      // result of the last calibration
+bool showHeadingScreen = false;     // true: the LCD shows the offset and heading while idle
+
+    
 
 // ---- Encoders ----
 #define ENCA_PIN 2                   // left
@@ -150,6 +157,9 @@ void setup() {
   lcd.begin(20, 4);
   showPrompt("");
   printPrompt();
+
+  compassCalibrated = calibrateCompass(); // face the reference North before every reset!
+  showHeadingScreen = true;               // show offset and heading until the first command
 }
 
 void loop() {
@@ -158,7 +168,9 @@ void loop() {
   switch (runState) {
 
     case WAIT_COMMAND:
-      break;                                  // nothing to do until a valid command arrives
+      if ( showHeadingScreen )
+        showCompassScreen();                  // live heading after calibration
+      break;                                  // otherwise nothing to do until a command arrives
 
     case EXECUTING:
       if (cmdType == CMD_DIST) runDrive();

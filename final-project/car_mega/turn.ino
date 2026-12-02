@@ -17,12 +17,13 @@ float shortestAngle(float target, float current) {
   return e;
 }
 
+// priints the turn plan
 void startTurn() {
   lastControlTime = millis();
   enterState(TURNING);
 
   // Show the plan once, so the shortest-path choice can be checked
-  int tenth = readBearing16bit();
+  int tenth = readHeadingTenths();
   if (tenth >= 0) {
     int target = normalizeHeading(targetHeading);
     float cur = tenth / 10.0;
@@ -39,6 +40,7 @@ void startTurn() {
 }
 
 // One non-blocking step of the heading controller
+// Control the actual turn comparing the current heading with the target
 void find_heading(int given_degree) {
   unsigned long now = millis();
   if (now - lastControlTime < TURN_CONTROL_INTERVAL) return;
@@ -46,7 +48,7 @@ void find_heading(int given_degree) {
 
   int target = normalizeHeading(given_degree);
 
-  int tenth = readBearing16bit();
+  int tenth = readHeadingTenths();
   if (tenth < 0) {
     stopMotors();
     if (!compassErrorReported) {                // report the error only once

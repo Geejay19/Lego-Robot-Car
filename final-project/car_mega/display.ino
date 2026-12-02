@@ -42,3 +42,34 @@ void showStatus(float current, float error, const char* state) {
   if (now < rejectUntil) lcdLine(3, rejectMsg);
   else                   lcdLine(3, state);
 }
+
+// Screen shown after calibration, until the next command is accepted.
+// Shows the live heading, so car by hand and check E, S and W.
+void showCompassScreen() {
+  unsigned long now = millis();
+  if (now - lastLcdTime < LCD_INTERVAL) return;   // redraw only every LCD_INTERVAL ms
+  lastLcdTime = now;
+
+  lcdLine(0, compassCalibrated ? "Compass calibrated" : "Compass NOT set!");
+
+  lcd.setCursor(0, 1);
+  lcd.print("Offset: ");
+  lcd.print(headingOffsetTenths / 10.0, 1);
+  lcd.print((char)223);                           // degree symbol
+  lcd.print("      ");                            // clears leftover characters
+
+  lcd.setCursor(0, 2);
+  lcd.print("Heading: ");
+  int tenth = readHeadingTenths();                // corrected heading, -1 if the compass fails
+  if (tenth >= 0) {
+    lcd.print(tenth / 10.0, 1);
+    lcd.print((char)223);
+    lcd.print(' ');
+    lcd.print(directionName(tenth / 10.0));
+  } else {
+    lcd.print("---");
+  }
+  lcd.print("  ");
+
+  lcdLine(3, "Face North + reset");
+}
