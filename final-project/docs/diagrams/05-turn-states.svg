@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="760" viewBox="0 0 1200 760"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#374151"/></marker></defs><rect width="1200" height="760" fill="#ffffff"/><text x="600.0" y="34" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="24" font-weight="bold" text-anchor="middle" fill="#111827">Turn controller: the states of find_heading()</text>
+<rect x="80" y="250" width="240" height="100" rx="10" ry="10" fill="#ede9fe" stroke="#6d28d9" stroke-width="2"/>
+<text x="200.0" y="282.6" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="18" font-weight="bold" text-anchor="middle" fill="#111827">TURNING</text>
+<text x="200.0" y="305.6" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="17" font-weight="normal" text-anchor="middle" fill="#111827">spin toward the target,</text>
+<text x="200.0" y="328.6" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="17" font-weight="normal" text-anchor="middle" fill="#111827">speed ramps down</text>
+<rect x="480" y="250" width="240" height="100" rx="10" ry="10" fill="#ede9fe" stroke="#6d28d9" stroke-width="2"/>
+<text x="600.0" y="282.6" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="18" font-weight="bold" text-anchor="middle" fill="#111827">SETTLING</text>
+<text x="600.0" y="305.6" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="17" font-weight="normal" text-anchor="middle" fill="#111827">motors off, wait 350 ms,</text>
+<text x="600.0" y="328.6" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="17" font-weight="normal" text-anchor="middle" fill="#111827">then decide</text>
+<rect x="880" y="250" width="240" height="100" rx="10" ry="10" fill="#ede9fe" stroke="#6d28d9" stroke-width="2"/>
+<text x="1000.0" y="294.1" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="18" font-weight="bold" text-anchor="middle" fill="#111827">ALIGNED</text>
+<text x="1000.0" y="317.1" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="17" font-weight="normal" text-anchor="middle" fill="#111827">motors off, heading reached</text>
+<rect x="480" y="540" width="240" height="100" rx="10" ry="10" fill="#ede9fe" stroke="#6d28d9" stroke-width="2"/>
+<text x="600.0" y="572.6" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="18" font-weight="bold" text-anchor="middle" fill="#111827">NUDGING</text>
+<text x="600.0" y="595.6" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="17" font-weight="normal" text-anchor="middle" fill="#111827">a short 50 ms push</text>
+<text x="600.0" y="618.6" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="17" font-weight="normal" text-anchor="middle" fill="#111827">toward the target</text>
+<rect x="880" y="90" width="240" height="60" rx="10" ry="10" fill="#e2e8f0" stroke="#334155" stroke-width="2"/>
+<text x="1000.0" y="124.2" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="15" font-weight="normal" text-anchor="middle" fill="#111827">idle  (WAIT_COMMAND)</text>
+<circle cx="140" cy="130" r="9" fill="#111827"/>
+<path d="M140,139 L140,250" fill="none" stroke="#374151" stroke-width="2" marker-end="url(#ah)"/>
+<rect x="154.95999999999998" y="187.65" width="90.08000000000001" height="16.900000000000002" rx="4" fill="#ffffff" fill-opacity="0.92"/>
+<text x="200" y="200" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="13" font-weight="normal" text-anchor="middle" fill="#1f2937">startTurn()</text>
+<path d="M320,300 L480,300" fill="none" stroke="#374151" stroke-width="2" marker-end="url(#ah)"/>
+<rect x="336.76" y="275.65" width="126.48000000000002" height="16.900000000000002" rx="4" fill="#ffffff" fill-opacity="0.92"/>
+<text x="400" y="288" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="13" font-weight="normal" text-anchor="middle" fill="#1f2937">|error| &lt;= 8 deg</text>
+<text x="400" y="326" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="12" font-weight="normal" text-anchor="middle" fill="#111827">motors off</text>
+<path d="M720,300 L880,300" fill="none" stroke="#374151" stroke-width="2" marker-end="url(#ah)"/>
+<rect x="736.76" y="275.65" width="126.48000000000002" height="16.900000000000002" rx="4" fill="#ffffff" fill-opacity="0.92"/>
+<text x="800" y="288" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="13" font-weight="normal" text-anchor="middle" fill="#1f2937">|error| &lt;= 4 deg</text>
+<text x="800" y="326" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="12" font-weight="normal" text-anchor="middle" fill="#111827">after 350 ms</text>
+<path d="M560,350 L560,540" fill="none" stroke="#374151" stroke-width="2" marker-end="url(#ah)"/>
+<rect x="403.12" y="427.65" width="133.76" height="16.900000000000002" rx="4" fill="#ffffff" fill-opacity="0.92"/>
+<text x="470" y="440" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="13" font-weight="normal" text-anchor="middle" fill="#1f2937">4 &lt; |error| &lt;= 25</text>
+<text x="470" y="462" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="12" font-weight="normal" text-anchor="middle" fill="#111827">after 350 ms</text>
+<path d="M650,540 L650,350" fill="none" stroke="#374151" stroke-width="2" marker-end="url(#ah)"/>
+<rect x="679.96" y="437.65" width="90.08000000000001" height="16.900000000000002" rx="4" fill="#ffffff" fill-opacity="0.92"/>
+<text x="725" y="450" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="13" font-weight="normal" text-anchor="middle" fill="#1f2937">after 50 ms</text>
+<path d="M540,250 L540,190 L270,190 L270,250" fill="none" stroke="#374151" stroke-width="2" marker-end="url(#ah)"/>
+<rect x="283.52" y="167.65" width="242.96000000000004" height="16.900000000000002" rx="4" fill="#ffffff" fill-opacity="0.92"/>
+<text x="405" y="180" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="13" font-weight="normal" text-anchor="middle" fill="#1f2937">|error| &gt; 25 deg  (after 350 ms)</text>
+<path d="M1000,350 L1000,690 L300,690 L300,350" fill="none" stroke="#374151" stroke-width="2" marker-end="url(#ah)"/>
+<rect x="408.4" y="667.65" width="483.20000000000005" height="16.900000000000002" rx="4" fill="#ffffff" fill-opacity="0.92"/>
+<text x="650" y="680" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="13" font-weight="normal" text-anchor="middle" fill="#1f2937">Turn: command only:  |error| &gt; 6 deg  (the car was moved by hand)</text>
+<path d="M1000,250 L1000,150" fill="none" stroke="#374151" stroke-width="2" marker-end="url(#ah)"/>
+<rect x="911.28" y="192.65" width="177.44000000000003" height="16.900000000000002" rx="4" fill="#ffffff" fill-opacity="0.92"/>
+<text x="1000" y="205" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="13" font-weight="normal" text-anchor="middle" fill="#1f2937">find: command, one shot</text>
+<text x="1000" y="224" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="12" font-weight="normal" text-anchor="middle" fill="#111827">LCD: Facing East ...</text>
+<rect x="40" y="410" width="235" height="150" rx="10" ry="10" fill="#fee2e2" stroke="#b91c1c" stroke-width="2"/>
+<text x="157.5" y="444.3" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="14" font-weight="bold" text-anchor="middle" fill="#111827">checkTurnStuck()</text>
+<text x="157.5" y="462.3" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="13" font-weight="normal" text-anchor="middle" fill="#111827">while TURNING, no heading</text>
+<text x="157.5" y="480.3" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="13" font-weight="normal" text-anchor="middle" fill="#111827">change for 1.2 s:</text>
+<text x="157.5" y="498.3" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="13" font-weight="normal" text-anchor="middle" fill="#111827">1. try harder</text>
+<text x="157.5" y="516.3" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="13" font-weight="normal" text-anchor="middle" fill="#111827">2. other way for 1 s</text>
+<text x="157.5" y="534.3" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="13" font-weight="normal" text-anchor="middle" fill="#111827">3. stop, error on LCD</text>
+<path d="M140,350 L140,410" fill="none" stroke="#374151" stroke-width="2" stroke-dasharray="7 5" marker-end="url(#ah)"/>
+<text x="40" y="730" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="14" font-weight="normal" text-anchor="start" fill="#111827" font-style="italic">error = the shortest angle from the current heading to the target (-180 to +180 degrees).</text></svg>

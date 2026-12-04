@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="680" viewBox="0 0 1100 680"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#374151"/></marker></defs><rect width="1100" height="680" fill="#ffffff"/><text x="550.0" y="34" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="24" font-weight="bold" text-anchor="middle" fill="#111827">Switching between ESP mode and joystick mode</text>
+<circle cx="240" cy="92" r="9" fill="#111827"/>
+<path d="M240,101 L240,150" fill="none" stroke="#374151" stroke-width="2" marker-end="url(#ah)"/>
+<rect x="254.8" y="115.65" width="46.400000000000006" height="16.900000000000002" rx="4" fill="#ffffff" fill-opacity="0.92"/>
+<text x="278" y="128" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="13" font-weight="normal" text-anchor="middle" fill="#1f2937">reset</text>
+<rect x="60" y="150" width="360" height="190" rx="10" ry="10" fill="#ede9fe" stroke="#6d28d9" stroke-width="2"/>
+<text x="240.0" y="216.1" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="18" font-weight="bold" text-anchor="middle" fill="#111827">ESP mode</text>
+<text x="240.0" y="239.1" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="17" font-weight="normal" text-anchor="middle" fill="#111827">the web page controls the car</text>
+<text x="240.0" y="262.1" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="17" font-weight="normal" text-anchor="middle" fill="#111827">LCD row 0: ESP + latest command</text>
+<text x="240.0" y="285.1" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="17" font-weight="normal" text-anchor="middle" fill="#111827">loop() runs runDrive() or find_heading()</text>
+<rect x="680" y="150" width="360" height="190" rx="10" ry="10" fill="#ede9fe" stroke="#6d28d9" stroke-width="2"/>
+<text x="860.0" y="216.1" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="18" font-weight="bold" text-anchor="middle" fill="#111827">Joystick mode</text>
+<text x="860.0" y="239.1" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="17" font-weight="normal" text-anchor="middle" fill="#111827">web commands are ignored</text>
+<text x="860.0" y="262.1" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="17" font-weight="normal" text-anchor="middle" fill="#111827">LCD row 0: JOY X:... Y:...</text>
+<text x="860.0" y="285.1" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="17" font-weight="normal" text-anchor="middle" fill="#111827">loop() runs runJoystickMode()</text>
+<path d="M420,210 L680,210" fill="none" stroke="#374151" stroke-width="2" marker-end="url(#ah)"/>
+<rect x="461.28" y="185.65" width="177.44000000000003" height="16.900000000000002" rx="4" fill="#ffffff" fill-opacity="0.92"/>
+<text x="550" y="198" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="13" font-weight="normal" text-anchor="middle" fill="#1f2937">joystick button pressed</text>
+<path d="M680,280 L420,280" fill="none" stroke="#374151" stroke-width="2" marker-end="url(#ah)"/>
+<rect x="461.28" y="293.65" width="177.44000000000003" height="16.900000000000002" rx="4" fill="#ffffff" fill-opacity="0.92"/>
+<text x="550" y="306" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="13" font-weight="normal" text-anchor="middle" fill="#1f2937">joystick button pressed</text>
+<rect x="60" y="400" width="470" height="230" rx="10" ry="10" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+<text x="295.0" y="469.2" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="15" font-weight="bold" text-anchor="middle" fill="#111827">checkModeButton()   (every loop)</text>
+<text x="295.0" y="489.2" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="14" font-weight="normal" text-anchor="middle" fill="#111827">read pin 19 (HIGH = not pressed)</text>
+<text x="295.0" y="509.2" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="14" font-weight="normal" text-anchor="middle" fill="#111827">if the reading changed: restart a timer</text>
+<text x="295.0" y="529.2" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="14" font-weight="normal" text-anchor="middle" fill="#111827">50 ms without a change = a stable state</text>
+<text x="295.0" y="549.2" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="14" font-weight="normal" text-anchor="middle" fill="#111827">stable state LOW = the button was pressed</text>
+<text x="295.0" y="569.2" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="14" font-weight="normal" text-anchor="middle" fill="#111827">then call setControlMode(the other mode)</text>
+<rect x="580" y="400" width="460" height="230" rx="10" ry="10" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+<text x="810.0" y="469.2" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="15" font-weight="bold" text-anchor="middle" fill="#111827">setControlMode(newMode)</text>
+<text x="810.0" y="489.2" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="14" font-weight="normal" text-anchor="middle" fill="#111827">stopMotors()   (never move across a switch)</text>
+<text x="810.0" y="509.2" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="14" font-weight="normal" text-anchor="middle" fill="#111827">runState = WAIT_COMMAND   (cancel any drive or turn)</text>
+<text x="810.0" y="529.2" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="14" font-weight="normal" text-anchor="middle" fill="#111827">controlMode = newMode</text>
+<text x="810.0" y="549.2" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="14" font-weight="normal" text-anchor="middle" fill="#111827">joystick mode: resetCounts()  (LCD counts from 0)</text>
+<text x="810.0" y="569.2" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="14" font-weight="normal" text-anchor="middle" fill="#111827">Serial: Mode: JOYSTICK  or  Mode: ESP</text>
+<path d="M530,515 L580,515" fill="none" stroke="#374151" stroke-width="2" marker-end="url(#ah)"/></svg>

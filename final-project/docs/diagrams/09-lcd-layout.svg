@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="600" viewBox="0 0 1200 600"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#374151"/></marker></defs><rect width="1200" height="600" fill="#ffffff"/><text x="600.0" y="34" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="24" font-weight="bold" text-anchor="middle" fill="#111827">LCD layout (20 columns x 4 rows)</text>
+<text x="215" y="84" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="16" font-weight="bold" text-anchor="middle" fill="#111827">ESP mode, after Move:50</text>
+<rect x="50" y="100" width="330" height="176" rx="10" ry="10" fill="#14532d" stroke="#052e16" stroke-width="2"/>
+<text x="72" y="142" font-family="Consolas, 'Courier New', monospace" font-size="22" font-weight="normal" text-anchor="start" fill="#d9f99d">ESP Move:50</text>
+<text x="72" y="178" font-family="Consolas, 'Courier New', monospace" font-size="22" font-weight="normal" text-anchor="start" fill="#d9f99d">H:359.9° N</text>
+<text x="72" y="214" font-family="Consolas, 'Courier New', monospace" font-size="22" font-weight="normal" text-anchor="start" fill="#d9f99d">L:518 49.8cm</text>
+<text x="72" y="250" font-family="Consolas, 'Courier New', monospace" font-size="22" font-weight="normal" text-anchor="start" fill="#d9f99d">R:518 49.8cm</text>
+<text x="600" y="84" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="16" font-weight="bold" text-anchor="middle" fill="#111827">Joystick mode</text>
+<rect x="435" y="100" width="330" height="176" rx="10" ry="10" fill="#14532d" stroke="#052e16" stroke-width="2"/>
+<text x="457" y="142" font-family="Consolas, 'Courier New', monospace" font-size="22" font-weight="normal" text-anchor="start" fill="#d9f99d">JOY X:512 Y:491</text>
+<text x="457" y="178" font-family="Consolas, 'Courier New', monospace" font-size="22" font-weight="normal" text-anchor="start" fill="#d9f99d">H:90.0° E</text>
+<text x="457" y="214" font-family="Consolas, 'Courier New', monospace" font-size="22" font-weight="normal" text-anchor="start" fill="#d9f99d">L:75 7.2cm</text>
+<text x="457" y="250" font-family="Consolas, 'Courier New', monospace" font-size="22" font-weight="normal" text-anchor="start" fill="#d9f99d">R:75 7.2cm</text>
+<text x="985" y="84" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="16" font-weight="bold" text-anchor="middle" fill="#111827">A message replaces row 0</text>
+<rect x="820" y="100" width="330" height="176" rx="10" ry="10" fill="#14532d" stroke="#052e16" stroke-width="2"/>
+<text x="842" y="142" font-family="Consolas, 'Courier New', monospace" font-size="22" font-weight="normal" text-anchor="start" fill="#d9f99d">Turn stuck: harder</text>
+<text x="842" y="178" font-family="Consolas, 'Courier New', monospace" font-size="22" font-weight="normal" text-anchor="start" fill="#d9f99d">H:42.5° NE</text>
+<text x="842" y="214" font-family="Consolas, 'Courier New', monospace" font-size="22" font-weight="normal" text-anchor="start" fill="#d9f99d">L:0 0.0cm</text>
+<text x="842" y="250" font-family="Consolas, 'Courier New', monospace" font-size="22" font-weight="normal" text-anchor="start" fill="#d9f99d">R:0 0.0cm</text>
+<text x="50" y="340" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="15" font-weight="bold" text-anchor="start" fill="#111827">row 0</text>
+<text x="160" y="340" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="14" font-weight="normal" text-anchor="start" fill="#111827">the mode and the latest ESP command (ESP mode), or the joystick X and Y values (joystick mode).</text>
+<text x="160" y="370" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="14" font-weight="normal" text-anchor="start" fill="#111827">A message replaces it for a few seconds: calibration offset (4 s), a rejected command or an error (2.5 s, final errors 6 s).</text>
+<text x="50" y="400" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="15" font-weight="bold" text-anchor="start" fill="#111827">row 1</text>
+<text x="160" y="400" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="14" font-weight="normal" text-anchor="start" fill="#111827">the compass heading with the calibration offset applied, and its direction (N, NE, E, SE, S, SW, W, NW).</text>
+<text x="50" y="430" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="15" font-weight="bold" text-anchor="start" fill="#111827">rows 2, 3</text>
+<text x="160" y="430" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="14" font-weight="normal" text-anchor="start" fill="#111827">left and right wheel: pulse count and distance in cm (10.4 pulses per cm).</text>
+<text x="160" y="460" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="14" font-weight="normal" text-anchor="start" fill="#111827">The encoders count pulses without a direction, so the distance also grows when the car drives backwards.</text>
+<text x="50" y="510" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="14" font-weight="normal" text-anchor="start" fill="#111827" font-style="italic">Messages used:  Offset 286.0 deg  |  Turn stuck: harder  |  Turn stuck: reverse  |  TURN STUCK - STOP  |</text>
+<text x="50" y="534" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="14" font-weight="normal" text-anchor="start" fill="#111827" font-style="italic">Stalled / no pulses  |  Compass error!  |  Facing North  |  Speed 100..255 only  |  Unknown command</text></svg>

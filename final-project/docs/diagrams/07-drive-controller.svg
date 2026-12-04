@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="1150" viewBox="0 0 1100 1150"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#374151"/></marker></defs><rect width="1100" height="1150" fill="#ffffff"/><text x="550.0" y="34" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="24" font-weight="bold" text-anchor="middle" fill="#111827">Drive controller: one step of runDrive()</text>
+<rect x="250" y="60" width="300" height="44" rx="22.0" ry="22.0" fill="#e2e8f0" stroke="#334155" stroke-width="2"/>
+<text x="400.0" y="86.2" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="15" font-weight="normal" text-anchor="middle" fill="#111827">runDrive()  - one step per loop() pass</text>
+<path d="M400,104 L400,140" fill="none" stroke="#374151" stroke-width="2" marker-end="url(#ah)"/>
+<polygon points="400,140.0 560.0,185 400,230.0 240.0,185" fill="#fef3c7" stroke="#b45309" stroke-width="2"/>
+<text x="400" y="180.3" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="14" font-weight="normal" text-anchor="middle" fill="#111827">Settling after the</text>
+<text x="400" y="198.3" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="14" font-weight="normal" text-anchor="middle" fill="#111827">target was reached?</text>
+<path d="M560,185 L700,185" fill="none" stroke="#374151" stroke-width="2" marker-end="url(#ah)"/>
+<rect x="614.08" y="162.65" width="31.840000000000003" height="16.900000000000002" rx="4" fill="#ffffff" fill-opacity="0.92"/>
+<text x="630" y="175" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="13" font-weight="normal" text-anchor="middle" fill="#1f2937">yes</text>
+<rect x="700" y="150" width="340" height="70" rx="10" ry="10" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+<text x="870.0" y="180.3" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="14" font-weight="normal" text-anchor="middle" fill="#111827">wait 300 ms for the car to coast,</text>
+<text x="870.0" y="198.3" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="14" font-weight="normal" text-anchor="middle" fill="#111827">then finishDrive() and go idle</text>
+<path d="M400,230 L400,270" fill="none" stroke="#374151" stroke-width="2" marker-end="url(#ah)"/>
+<rect x="403.72" y="243.65" width="24.560000000000002" height="16.900000000000002" rx="4" fill="#ffffff" fill-opacity="0.92"/>
+<text x="416" y="256" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="13" font-weight="normal" text-anchor="middle" fill="#1f2937">no</text>
+<polygon points="400,270.0 560.0,315 400,360.0 240.0,315" fill="#fef3c7" stroke="#b45309" stroke-width="2"/>
+<text x="400" y="310.3" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="14" font-weight="normal" text-anchor="middle" fill="#111827">20 ms since the</text>
+<text x="400" y="328.3" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="14" font-weight="normal" text-anchor="middle" fill="#111827">last control step?</text>
+<path d="M560,315 L700,315" fill="none" stroke="#374151" stroke-width="2" marker-end="url(#ah)"/>
+<rect x="617.72" y="292.65" width="24.560000000000002" height="16.900000000000002" rx="4" fill="#ffffff" fill-opacity="0.92"/>
+<text x="630" y="305" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="13" font-weight="normal" text-anchor="middle" fill="#1f2937">no</text>
+<rect x="700" y="285" width="340" height="60" rx="10" ry="10" fill="#f1f5f9" stroke="#475569" stroke-width="2"/>
+<text x="870.0" y="319.3" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="14" font-weight="normal" text-anchor="middle" fill="#111827">return, try again on the next loop()</text>
+<path d="M400,360 L400,395" fill="none" stroke="#374151" stroke-width="2" marker-end="url(#ah)"/>
+<rect x="400.08" y="371.65" width="31.840000000000003" height="16.900000000000002" rx="4" fill="#ffffff" fill-opacity="0.92"/>
+<text x="416" y="384" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="13" font-weight="normal" text-anchor="middle" fill="#1f2937">yes</text>
+<rect x="250" y="395" width="300" height="56" rx="10" ry="10" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+<text x="400.0" y="417.2" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="15" font-weight="bold" text-anchor="middle" fill="#111827">readCounts(l, r)</text>
+<text x="400.0" y="437.2" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="14" font-weight="normal" text-anchor="middle" fill="#111827">avg = (l + r) / 2</text>
+<path d="M400,451 L400,486" fill="none" stroke="#374151" stroke-width="2" marker-end="url(#ah)"/>
+<polygon points="400,486.0 570.0,531 400,576.0 230.0,531" fill="#fef3c7" stroke="#b45309" stroke-width="2"/>
+<text x="400" y="535.3" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="14" font-weight="normal" text-anchor="middle" fill="#111827">avg + 8 &gt;= target pulses?</text>
+<path d="M570,531 L700,531" fill="none" stroke="#374151" stroke-width="2" marker-end="url(#ah)"/>
+<rect x="619.08" y="508.65" width="31.840000000000003" height="16.900000000000002" rx="4" fill="#ffffff" fill-opacity="0.92"/>
+<text x="635" y="521" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="13" font-weight="normal" text-anchor="middle" fill="#1f2937">yes</text>
+<rect x="700" y="501" width="340" height="60" rx="10" ry="10" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+<text x="870.0" y="526.3" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="14" font-weight="normal" text-anchor="middle" fill="#111827">stopMotors();  phase = SETTLE</text>
+<text x="870.0" y="544.3" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="14" font-weight="normal" text-anchor="middle" fill="#111827">return</text>
+<path d="M400,576 L400,616" fill="none" stroke="#374151" stroke-width="2" marker-end="url(#ah)"/>
+<rect x="403.72" y="589.65" width="24.560000000000002" height="16.900000000000002" rx="4" fill="#ffffff" fill-opacity="0.92"/>
+<text x="416" y="602" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="13" font-weight="normal" text-anchor="middle" fill="#1f2937">no</text>
+<polygon points="400,616.0 570.0,661 400,706.0 230.0,661" fill="#fef3c7" stroke="#b45309" stroke-width="2"/>
+<text x="400" y="656.3" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="14" font-weight="normal" text-anchor="middle" fill="#111827">No new pulses for</text>
+<text x="400" y="674.3" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="14" font-weight="normal" text-anchor="middle" fill="#111827">more than 1 s?</text>
+<path d="M570,661 L700,661" fill="none" stroke="#374151" stroke-width="2" marker-end="url(#ah)"/>
+<rect x="619.08" y="638.65" width="31.840000000000003" height="16.900000000000002" rx="4" fill="#ffffff" fill-opacity="0.92"/>
+<text x="635" y="651" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="13" font-weight="normal" text-anchor="middle" fill="#1f2937">yes</text>
+<rect x="700" y="626" width="340" height="70" rx="10" ry="10" fill="#fee2e2" stroke="#b91c1c" stroke-width="2"/>
+<text x="870.0" y="647.3" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="14" font-weight="bold" text-anchor="middle" fill="#111827">ERROR: stalled, motors off</text>
+<text x="870.0" y="665.3" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="13" font-weight="normal" text-anchor="middle" fill="#111827">LCD: Stalled / no pulses</text>
+<text x="870.0" y="683.3" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="13" font-weight="normal" text-anchor="middle" fill="#111827">back to idle</text>
+<path d="M400,706 L400,741" fill="none" stroke="#374151" stroke-width="2" marker-end="url(#ah)"/>
+<rect x="403.72" y="717.65" width="24.560000000000002" height="16.900000000000002" rx="4" fill="#ffffff" fill-opacity="0.92"/>
+<text x="416" y="730" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="13" font-weight="normal" text-anchor="middle" fill="#1f2937">no</text>
+<rect x="230" y="741" width="340" height="70" rx="10" ry="10" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+<text x="400.0" y="762.3" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="14" font-weight="bold" text-anchor="middle" fill="#111827">Base speed</text>
+<text x="400.0" y="780.3" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="13" font-weight="normal" text-anchor="middle" fill="#111827">drivePwm;  last zone: min(130, drivePwm)</text>
+<text x="400.0" y="798.3" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="13" font-weight="normal" text-anchor="middle" fill="#111827">first 800 ms: ramp up from 70</text>
+<path d="M400,811 L400,841" fill="none" stroke="#374151" stroke-width="2" marker-end="url(#ah)"/>
+<rect x="230" y="841" width="340" height="70" rx="10" ry="10" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+<text x="400.0" y="862.3" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="14" font-weight="bold" text-anchor="middle" fill="#111827">Keep the car straight</text>
+<text x="400.0" y="880.3" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="13" font-weight="normal" text-anchor="middle" fill="#111827">diff = l - r;  correction = 1.5 x diff</text>
+<text x="400.0" y="898.3" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="13" font-weight="normal" text-anchor="middle" fill="#111827">limited to +-50</text>
+<path d="M400,911 L400,941" fill="none" stroke="#374151" stroke-width="2" marker-end="url(#ah)"/>
+<rect x="230" y="941" width="340" height="70" rx="10" ry="10" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+<text x="400.0" y="962.3" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="14" font-weight="bold" text-anchor="middle" fill="#111827">Set both wheels</text>
+<text x="400.0" y="980.3" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="13" font-weight="normal" text-anchor="middle" fill="#111827">pwmL = base - correction</text>
+<text x="400.0" y="998.3" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="13" font-weight="normal" text-anchor="middle" fill="#111827">pwmR = base + correction;  drive(pwmL, pwmR)</text>
+<path d="M400,1011 L400,1041" fill="none" stroke="#374151" stroke-width="2" marker-end="url(#ah)"/>
+<rect x="250" y="1041" width="300" height="44" rx="22.0" ry="22.0" fill="#e2e8f0" stroke="#334155" stroke-width="2"/>
+<text x="400.0" y="1067.2" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="15" font-weight="normal" text-anchor="middle" fill="#111827">return;  loop() calls runDrive() again</text></svg>

@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1580" height="800" viewBox="0 0 1580 800"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#374151"/></marker></defs><rect width="1580" height="800" fill="#ffffff"/><text x="790.0" y="34" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="24" font-weight="bold" text-anchor="middle" fill="#111827">System block diagram</text>
+<rect x="30" y="300" width="250" height="190" rx="10" ry="10" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2"/>
+<text x="155.0" y="368.2" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="16" font-weight="bold" text-anchor="middle" fill="#111827">Phone or PC browser</text>
+<text x="155.0" y="389.2" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="15" font-weight="normal" text-anchor="middle" fill="#111827">the web page served by the ESP</text>
+<text x="155.0" y="410.2" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="15" font-weight="normal" text-anchor="middle" fill="#111827">index.html  script.js  style.css</text>
+<text x="155.0" y="431.2" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="15" font-weight="normal" text-anchor="middle" fill="#111827">buttons, slider and speed box</text>
+<rect x="430" y="250" width="300" height="290" rx="10" ry="10" fill="#ccfbf1" stroke="#0f766e" stroke-width="2"/>
+<text x="580.0" y="336.7" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="16" font-weight="bold" text-anchor="middle" fill="#111827">ESP8266  (esp_web.ino)</text>
+<text x="580.0" y="357.7" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="15" font-weight="normal" text-anchor="middle" fill="#111827">Wi-Fi client and web server, port 80</text>
+<text x="580.0" y="378.7" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="15" font-weight="normal" text-anchor="middle" fill="#111827">serves the page from its flash</text>
+<text x="580.0" y="399.7" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="15" font-weight="normal" text-anchor="middle" fill="#111827">file system (SPIFFS, folder data/)</text>
+<text x="580.0" y="420.7" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="15" font-weight="normal" text-anchor="middle" fill="#111827">one handler per URL turns a</text>
+<text x="580.0" y="441.7" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="15" font-weight="normal" text-anchor="middle" fill="#111827">request into a text command and</text>
+<text x="580.0" y="462.7" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="15" font-weight="normal" text-anchor="middle" fill="#111827">prints it on its serial port</text>
+<rect x="850" y="60" width="340" height="710" rx="14" ry="14" fill="#f0fdf4" stroke="#15803d" stroke-width="2"/>
+<text x="1020" y="92" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="17" font-weight="bold" text-anchor="middle" fill="#111827">Arduino Mega 2560  (car_mega)</text>
+<rect x="870" y="112" width="300" height="66" rx="10" ry="10" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+<text x="1020.0" y="140.3" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="14" font-weight="bold" text-anchor="middle" fill="#111827">Command parser</text>
+<text x="1020.0" y="158.3" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="13" font-weight="normal" text-anchor="middle" fill="#111827">command.ino</text>
+<rect x="870" y="194" width="300" height="66" rx="10" ry="10" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+<text x="1020.0" y="222.3" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="14" font-weight="bold" text-anchor="middle" fill="#111827">Drive controller</text>
+<text x="1020.0" y="240.3" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="13" font-weight="normal" text-anchor="middle" fill="#111827">drive.ino</text>
+<rect x="870" y="276" width="300" height="66" rx="10" ry="10" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+<text x="1020.0" y="304.3" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="14" font-weight="bold" text-anchor="middle" fill="#111827">Turn controller + stuck-turn handling</text>
+<text x="1020.0" y="322.3" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="13" font-weight="normal" text-anchor="middle" fill="#111827">turn.ino</text>
+<rect x="870" y="358" width="300" height="66" rx="10" ry="10" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+<text x="1020.0" y="386.3" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="14" font-weight="bold" text-anchor="middle" fill="#111827">Compass + calibration</text>
+<text x="1020.0" y="404.3" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="13" font-weight="normal" text-anchor="middle" fill="#111827">compass.ino</text>
+<rect x="870" y="440" width="300" height="66" rx="10" ry="10" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+<text x="1020.0" y="468.3" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="14" font-weight="bold" text-anchor="middle" fill="#111827">Joystick + mode switch</text>
+<text x="1020.0" y="486.3" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="13" font-weight="normal" text-anchor="middle" fill="#111827">joystick.ino, mode.ino</text>
+<rect x="870" y="522" width="300" height="66" rx="10" ry="10" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+<text x="1020.0" y="550.3" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="14" font-weight="bold" text-anchor="middle" fill="#111827">LCD layout</text>
+<text x="1020.0" y="568.3" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="13" font-weight="normal" text-anchor="middle" fill="#111827">display.ino</text>
+<rect x="870" y="604" width="300" height="66" rx="10" ry="10" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+<text x="1020.0" y="632.3" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="14" font-weight="bold" text-anchor="middle" fill="#111827">Motor helpers</text>
+<text x="1020.0" y="650.3" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="13" font-weight="normal" text-anchor="middle" fill="#111827">motor.ino</text>
+<rect x="870" y="686" width="300" height="66" rx="10" ry="10" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+<text x="1020.0" y="714.3" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="14" font-weight="bold" text-anchor="middle" fill="#111827">Encoder counters (interrupts)</text>
+<text x="1020.0" y="732.3" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="13" font-weight="normal" text-anchor="middle" fill="#111827">encoders.ino</text>
+<rect x="1330" y="70" width="230" height="112" rx="10" ry="10" fill="#ffedd5" stroke="#c2410c" stroke-width="2"/>
+<text x="1445.0" y="112.3" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="14" font-weight="bold" text-anchor="middle" fill="#111827">Motor driver + 2 DC motors</text>
+<text x="1445.0" y="130.3" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="13" font-weight="normal" text-anchor="middle" fill="#111827">DIR pins 7 (R), 8 (L)</text>
+<text x="1445.0" y="148.3" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="13" font-weight="normal" text-anchor="middle" fill="#111827">PWM pins 9 (R), 10 (L)</text>
+<rect x="1330" y="210" width="230" height="112" rx="10" ry="10" fill="#ffedd5" stroke="#c2410c" stroke-width="2"/>
+<text x="1445.0" y="252.3" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="14" font-weight="bold" text-anchor="middle" fill="#111827">Wheel encoders (left, right)</text>
+<text x="1445.0" y="270.3" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="13" font-weight="normal" text-anchor="middle" fill="#111827">pins 2 (L) and 3 (R)</text>
+<text x="1445.0" y="288.3" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="13" font-weight="normal" text-anchor="middle" fill="#111827">interrupt on a falling edge</text>
+<rect x="1330" y="350" width="230" height="112" rx="10" ry="10" fill="#ffedd5" stroke="#c2410c" stroke-width="2"/>
+<text x="1445.0" y="392.3" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="14" font-weight="bold" text-anchor="middle" fill="#111827">CMPS14 compass</text>
+<text x="1445.0" y="410.3" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="13" font-weight="normal" text-anchor="middle" fill="#111827">I2C: SDA 20, SCL 21</text>
+<text x="1445.0" y="428.3" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="13" font-weight="normal" text-anchor="middle" fill="#111827">address 0x60</text>
+<rect x="1330" y="490" width="230" height="112" rx="10" ry="10" fill="#ffedd5" stroke="#c2410c" stroke-width="2"/>
+<text x="1445.0" y="532.3" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="14" font-weight="bold" text-anchor="middle" fill="#111827">LCD 20x4</text>
+<text x="1445.0" y="550.3" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="13" font-weight="normal" text-anchor="middle" fill="#111827">pins 37, 36, 35, 34, 33, 32</text>
+<text x="1445.0" y="568.3" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="13" font-weight="normal" text-anchor="middle" fill="#111827">RS, E, D4 to D7 (4-bit mode)</text>
+<rect x="1330" y="630" width="230" height="112" rx="10" ry="10" fill="#ffedd5" stroke="#c2410c" stroke-width="2"/>
+<text x="1445.0" y="672.3" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="14" font-weight="bold" text-anchor="middle" fill="#111827">Joystick</text>
+<text x="1445.0" y="690.3" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="13" font-weight="normal" text-anchor="middle" fill="#111827">X = A9, Y = A8</text>
+<text x="1445.0" y="708.3" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="13" font-weight="normal" text-anchor="middle" fill="#111827">button = pin 19 (pull-up)</text>
+<path d="M280,372 L430,372" fill="none" stroke="#374151" stroke-width="2" marker-end="url(#ah)"/>
+<rect x="295.4" y="347.65" width="119.20000000000002" height="16.900000000000002" rx="4" fill="#ffffff" fill-opacity="0.92"/>
+<text x="355" y="360" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="13" font-weight="normal" text-anchor="middle" fill="#1f2937">HTTP over Wi-Fi</text>
+<path d="M430,430 L280,430" fill="none" stroke="#374151" stroke-width="2" stroke-dasharray="7 5" marker-end="url(#ah)"/>
+<rect x="328.15999999999997" y="443.65" width="53.68000000000001" height="16.900000000000002" rx="4" fill="#ffffff" fill-opacity="0.92"/>
+<text x="355" y="456" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="13" font-weight="normal" text-anchor="middle" fill="#1f2937">200 OK</text>
+<path d="M730,395 L850,395" fill="none" stroke="#374151" stroke-width="2" marker-end="url(#ah)"/>
+<rect x="770.44" y="369.65" width="39.120000000000005" height="16.900000000000002" rx="4" fill="#ffffff" fill-opacity="0.92"/>
+<text x="790" y="382" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="13" font-weight="normal" text-anchor="middle" fill="#1f2937">UART</text>
+<text x="790" y="420" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="12" font-weight="normal" text-anchor="middle" fill="#111827">115200 baud</text>
+<text x="790" y="438" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="12" font-weight="normal" text-anchor="middle" fill="#111827">text commands</text>
+<path d="M1190,126 L1330,126" fill="none" stroke="#374151" stroke-width="2" marker-end="url(#ah)"/>
+<rect x="1222.24" y="105.65" width="75.52000000000001" height="16.900000000000002" rx="4" fill="#ffffff" fill-opacity="0.92"/>
+<text x="1260" y="118" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="13" font-weight="normal" text-anchor="middle" fill="#1f2937">PWM + DIR</text>
+<path d="M1330,266 L1190,266" fill="none" stroke="#374151" stroke-width="2" marker-end="url(#ah)"/>
+<rect x="1233.16" y="245.65" width="53.68000000000001" height="16.900000000000002" rx="4" fill="#ffffff" fill-opacity="0.92"/>
+<text x="1260" y="258" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="13" font-weight="normal" text-anchor="middle" fill="#1f2937">pulses</text>
+<path d="M1190,406 L1330,406" fill="none" stroke="#374151" stroke-width="2" marker-end="url(#ah)" marker-start="url(#ah)"/>
+<rect x="1244.08" y="385.65" width="31.840000000000003" height="16.900000000000002" rx="4" fill="#ffffff" fill-opacity="0.92"/>
+<text x="1260" y="398" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="13" font-weight="normal" text-anchor="middle" fill="#1f2937">I2C</text>
+<path d="M1190,546 L1330,546" fill="none" stroke="#374151" stroke-width="2" marker-end="url(#ah)"/>
+<rect x="1218.6" y="525.65" width="82.80000000000001" height="16.900000000000002" rx="4" fill="#ffffff" fill-opacity="0.92"/>
+<text x="1260" y="538" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="13" font-weight="normal" text-anchor="middle" fill="#1f2937">data lines</text>
+<path d="M1330,686 L1190,686" fill="none" stroke="#374151" stroke-width="2" marker-end="url(#ah)"/>
+<rect x="1200.4" y="665.65" width="119.20000000000002" height="16.900000000000002" rx="4" fill="#ffffff" fill-opacity="0.92"/>
+<text x="1260" y="678" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="13" font-weight="normal" text-anchor="middle" fill="#1f2937">analog + button</text>
+<text x="30" y="560" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="15" font-weight="bold" text-anchor="start" fill="#111827">How a command travels:</text>
+<text x="30" y="584" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="14" font-weight="normal" text-anchor="start" fill="#111827">1. the user presses a button on the web page</text>
+<text x="30" y="606" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="14" font-weight="normal" text-anchor="start" fill="#111827">2. the browser asks the ESP for a URL, e.g. /forwards50</text>
+<text x="30" y="628" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="14" font-weight="normal" text-anchor="start" fill="#111827">3. the ESP prints  Move:50  on its serial line</text>
+<text x="30" y="650" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="14" font-weight="normal" text-anchor="start" fill="#111827">4. the Mega reads the line and carries it out</text>
+<text x="30" y="672" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="14" font-weight="normal" text-anchor="start" fill="#111827">5. the Mega shows the state on the LCD</text>
+<text x="30" y="720" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="14" font-weight="normal" text-anchor="start" fill="#111827" font-style="italic">The joystick button switches between ESP mode</text>
+<text x="30" y="740" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="14" font-weight="normal" text-anchor="start" fill="#111827" font-style="italic">(web commands) and joystick mode (stick drives).</text></svg>
