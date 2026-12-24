@@ -528,8 +528,9 @@ Measured at the lab during development. Each step was tested on the car before i
 ## 12. Folder structure
 
 ```text
-final-project/
+./                         repository root
   README.md                this document
+  datasheets/              the CMPS14 compass datasheet
   docs/
     diagrams/              the diagrams as .png images and editable .svg files
     diagrams-mermaid.md    the same diagrams as Mermaid text
