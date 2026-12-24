@@ -20,6 +20,7 @@ This document describes the whole final code: what the system does, how its part
 10. [Test results](#10-test-results)
 11. [Limits and notes](#11-limits-and-notes)
 12. [Folder structure](#12-folder-structure)
+13. [Photos and videos](#13-photos-and-videos)
 
 ---
 
@@ -530,6 +531,9 @@ final-project/
   docs/
     diagrams/              the diagrams as .png images and editable .svg files
     diagrams-mermaid.md    the same diagrams as Mermaid text
+  media/
+    images/                photos of the car and the control board
+    videos/                short demonstration videos
   car_mega/                Arduino Mega sketch
     car_mega.ino           settings, setup(), loop()
     command.ino            serial commands
@@ -549,3 +553,42 @@ final-project/
       script.js            the page's functions
       style.css            the page's style
 ```
+
+---
+
+## 13. Photos and videos
+
+### The car
+
+The car is built from LEGO. The two motors drive the wheels, the CMPS14 compass sits on top, and the green adapter board connects the compass and the LCD to the cable that goes to the control board.
+
+| | |
+|---|---|
+| ![The car from one end](media/images/car-end-view-1.jpg) | ![The car from the side](media/images/car-side-view-1.jpg) |
+| The car seen from one end | The car from the side |
+
+![The car from above, with the compass and adapter board](media/images/car-top-view.jpg)
+
+The car from above: the CMPS14 compass (blue) and the adapter board with the compass, lidar and LCD connections (green).
+
+More shots: [car-end-view-2.jpg](media/images/car-end-view-2.jpg), [car-side-view-2.jpg](media/images/car-side-view-2.jpg).
+
+### The control board
+
+The Arduino Mega, the ESP8266, the 20x4 LCD and the joystick are on one wooden board.
+
+| | | |
+|---|---|---|
+| ![LCD in ESP mode](media/images/board-esp-mode.jpg) | ![LCD in joystick mode](media/images/board-joystick-idle.jpg) | ![LCD after driving with the joystick](media/images/board-joystick-after-drive.jpg) |
+| ESP mode, car at rest | Joystick mode, stick centred | Joystick mode after driving: heading 23.2 degrees NE, 31.1 cm and 51.2 cm |
+
+### Videos
+
+The videos are compressed copies of the lab recordings. GitHub does not play them inside this page; open a link to watch or download the file.
+
+| Video | Length | What it shows |
+|---|---|---|
+| [demo-joystick-driving.mp4](media/videos/demo-joystick-driving.mp4) | 14 s | Driving the car with the joystick |
+| [demo-full-walkthrough.mp4](media/videos/demo-full-walkthrough.mp4) | 2 min 32 s | Walkthrough of the board, the joystick, the web page, the serial monitor and the LCD |
+| [demo-stuck-turn-car-held.mp4](media/videos/demo-stuck-turn-car-held.mp4) | 28 s | The stuck-turn test: the car is held while it tries to turn |
+| [demo-stuck-turn-lcd-and-web.mp4](media/videos/demo-stuck-turn-lcd-and-web.mp4) | 23 s | The web page with the compass slider, and the LCD showing `Turn stuck: harder` and then `ESP Turn:130` |
