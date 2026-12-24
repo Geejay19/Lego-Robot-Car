@@ -1,7 +1,6 @@
 /*
 ############################################################
 >>                Car Controller (Arduino Mega)
->>    
 >>
 >>  The car runs in one of two modes. The joystick button switches between them:
 >>    ¤ ESP mode      - the web page sends commands through the ESP over the serial line
@@ -16,16 +15,16 @@
 >>    ¤ calibrate      make the direction the car faces now count as North
 >>  The car always turns the SHORTEST way. A new valid command stops the current one.
 >>  The compass is calibrated at every start: face the car to North before a reset.
->>  Also added calibrate button to web interface which enable to calibrate the compass withour resetting
+>>  The web interface also has a Calibrate button, which calibrates the compass without a reset.
 >>
 >>  LCD (20x4), the same layout in both modes:
 >>    row 0     the mode and the latest ESP command, or the joystick values
 >>              (a message replaces it for a few seconds, for example during an error)
 >>    row 1     compass heading and direction
 >>    rows 2-3  left and right wheel: pulse count and distance in cm
->>  
+>>
 >>  CODE QUALITY
->>  ¤ code quality was improved by spliting each functions to tabs according to their 
+>>  ¤ Code quality was improved by splitting the code into tabs, one for each job.
 >>  Tabs: car_mega (settings, setup, loop), command, compass, display, drive,
 >>        encoders, joystick, mode, motor, turn
 >>  Lines marked "ERROR handling" belong to the error handling (stuck turn, stalled
