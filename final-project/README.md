@@ -1,6 +1,8 @@
-# Remote controlled car: Embedded Project 1
+# Lego Remote controlled car
 
-Group Bit_by_Bit
+This project was built during the Embedded Project 1 course. The course guided it week by week: each week added one part of the car, and the final version brings all those parts together.
+
+This repository contains the final Arduino and ESP8266 code, the documentation, and photos and videos of the car. The final demonstration was concluded successfully. The code was well tested and works for this particular project setup (the motors, wheel encoders, compass, joystick, LCD and wiring described in this document). A different setup may need changed settings.
 
 A small car that can be driven in two ways: from a web page (through an ESP8266 Wi-Fi board) or with a joystick. An Arduino Mega runs the car: it counts wheel pulses to drive exact distances, uses a compass to turn to exact headings, and shows its state on a 20x4 LCD.
 
