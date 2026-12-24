@@ -589,6 +589,6 @@ The videos are compressed copies of the lab recordings. They have no sound; a ca
 | Video | Length | What it shows |
 |---|---|---|
 | [demo-joystick-driving.mp4](media/videos/demo-joystick-driving.mp4) | 14 s | Driving the car with the joystick |
-| [demo-full-walkthrough.mp4](media/videos/demo-full-walkthrough.mp4) | 2 min 32 s | Walkthrough of the board, the joystick, the web page, the serial monitor and the LCD |
+| [demo-full-walkthrough.mp4](media/videos/demo-full-walkthrough.mp4) | 1 min 51 s | Walkthrough: reset and compass calibration to North, switching modes with the joystick button, driving with the joystick, then the web page with the Find North and Find East buttons, the slider at 0 degrees and the 10 cm drives |
 | [demo-stuck-turn-car-held.mp4](media/videos/demo-stuck-turn-car-held.mp4) | 28 s | The stuck-turn test: the car is held while it tries to turn |
 | [demo-stuck-turn-lcd-and-web.mp4](media/videos/demo-stuck-turn-lcd-and-web.mp4) | 23 s | The web page with the compass slider, and the LCD showing `Turn stuck: harder` and then `ESP Turn:130` |
