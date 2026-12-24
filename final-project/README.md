@@ -584,7 +584,7 @@ The Arduino Mega, the ESP8266, the 20x4 LCD and the joystick are on one wooden b
 
 ### Videos
 
-The videos are compressed copies of the lab recordings. GitHub does not play them inside this page; open a link to watch or download the file.
+The videos are compressed copies of the lab recordings. They have no sound; a caption at the bottom of the picture describes what is shown. GitHub does not play them inside this page; open a link to watch or download the file.
 
 | Video | Length | What it shows |
 |---|---|---|
