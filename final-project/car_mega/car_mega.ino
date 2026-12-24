@@ -1,27 +1,31 @@
 /*
 ############################################################
->>  Embedded Project 1 - final demonstration: car controller (Arduino Mega)
+>>                Car Controller (Arduino Mega)
+>>    
 >>
 >>  The car runs in one of two modes. The joystick button switches between them:
->>    ESP mode       the web page sends commands through the ESP over the serial line
->>    Joystick mode  the joystick drives the car and web commands are ignored
+>>    ¤ ESP mode      - the web page sends commands through the ESP over the serial line
+>>    ¤ Joystick mode - the joystick drives the car and web commands are ignored
 >>
 >>  Commands in ESP mode (115200 baud, line ending = Newline, not case sensitive):
->>    Move:<cm>      drive -50 ... 50 cm, a negative value drives backwards
->>    Turn:<deg>     turn by a RELATIVE amount from the CURRENT heading,
+>>    ¤ Move:<cm>      drive -50 ... 50 cm, a negative value drives backwards
+>>    ¤ Turn:<deg>     turn by a RELATIVE amount from the CURRENT heading,
 >>                   -180 ... 180, positive = right, negative = left
->>    find:<dir>     turn once to North, East, South or West (compass 0, 90, 180, 270)
->>    Speed:<pwm>    driving speed for Move commands, 100 ... 255
->>    calibrate      make the direction the car faces now count as North
+>>    ¤ find:<dir>     turn once to North, East, South or West (compass 0, 90, 180, 270)
+>>    ¤ Speed:<pwm>    driving speed for Move commands, 100 ... 255
+>>    ¤ calibrate      make the direction the car faces now count as North
 >>  The car always turns the SHORTEST way. A new valid command stops the current one.
 >>  The compass is calibrated at every start: face the car to North before a reset.
+>>  Also added calibrate button to web interface which enable to calibrate the compass withour resetting
 >>
 >>  LCD (20x4), the same layout in both modes:
 >>    row 0     the mode and the latest ESP command, or the joystick values
->>              (a message replaces it for a few seconds, for example an error)
+>>              (a message replaces it for a few seconds, for example during an error)
 >>    row 1     compass heading and direction
 >>    rows 2-3  left and right wheel: pulse count and distance in cm
->>
+>>  
+>>  CODE QUALITY
+>>  ¤ code quality was improved by spliting each functions to tabs according to their 
 >>  Tabs: car_mega (settings, setup, loop), command, compass, display, drive,
 >>        encoders, joystick, mode, motor, turn
 >>  Lines marked "ERROR handling" belong to the error handling (stuck turn, stalled
